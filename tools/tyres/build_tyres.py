@@ -1,7 +1,9 @@
-"""Replace the Sketchfab tyres with closed tyres built here (in Blender, on type87_work.blend).
+"""Replace the Sketchfab tyres with closed tyres built here (in Blender, on the work file with the original tyres).
 
 Usage: in Blender with the work file open, run this script (Text editor, or
-`blender -b type87_work.blend --python tools/tyres/build_tyres.py`, then save).
+`blender -b type87_work_before_tyrenormals.blend --python tools/tyres/build_tyres.py`, then save).
+It needs the original tyres: run it on type87_work_before_tyrenormals.blend (the work file from
+before the tyres were replaced), not on type87_work.blend, whose tyres it has already replaced.
 
 The original tyres were made for two-sided rendering: their tread grooves have no floor at the
 shoulders, so in Arma (one-sided) you look through them. This removes every tyre face of the six
