@@ -153,15 +153,19 @@ class CfgVehicles {
                 dampingRate = 0.1;
                 dampingRateDamaged = 1;
                 dampingRateDestroyed = 1000;
-                maxBrakeTorque = 35000;
+                // About 0.7 g at full brake (15 t, wheel radius 0.58 m); more pitched the hull onto
+                // the front bump stops.
+                maxBrakeTorque = 10000;
                 maxHandBrakeTorque = 0;
                 suspForceAppPointOffset = "wheel_1_1_center";
                 tireForceAppPointOffset = "wheel_1_1_center";
-                maxCompression = 0.1;
+                // Stiff enough that braking weight transfer stays within the travel; damper keeps
+                // the Gorgon's damping ratio (about 0.76).
+                maxCompression = 0.15;
                 maxDroop = 0.15;
                 sprungMass = 2500;
-                springStrength = 89000;
-                springDamperRate = 22600;
+                springStrength = 130000;
+                springDamperRate = 27400;
                 longitudinalStiffnessPerUnitGravity = 10000;
                 latStiffX = 25;
                 latStiffY = 180;
