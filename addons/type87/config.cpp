@@ -1,18 +1,21 @@
+#include "script_component.hpp"
+
 class CfgPatches {
-    class t87_type87 {
-        name = "Type 87 RCV";
-        author = "Andx";
-        url = "";
-        requiredVersion = 2.18;
-        requiredAddons[] = {"A3_Armor_F_Gamma_APC_Wheeled_03", "A3_Weapons_F"};
+    class ADDON {
+        name = COMPONENT_NAME;
+        author = AUTHOR;
+        url = "https://github.com/Andx667/type87";
+        requiredVersion = REQUIRED_VERSION;
+        requiredAddons[] = {"t87_main", "A3_Armor_F_Gamma_APC_Wheeled_03", "A3_Weapons_F", "A3_Weapons_F_Tank_Launchers_MRAWS"};
         units[] = {"t87_type87_b"};
         weapons[] = {"t87_autocannon_25mm"};
+        VERSION_CONFIG;
     };
 };
 
 class CfgFactionClasses {
     class t87_jgsdf {
-        displayName = "JGSDF";
+        displayName = CSTRING(Faction);
         side = 1;
         priority = 8;
         icon = "\A3\Data_F\cfgFactionClasses_BLU_ca.paa";
@@ -47,9 +50,9 @@ class CfgVehicles {
     };
 
     class t87_type87_base: Wheeled_APC_F {
-        author = "Andx";
-        displayName = "Type 87 RCV";
-        model = "\z\t87\addons\type87\t87_type87.p3d";
+        author = AUTHOR;
+        displayName = CSTRING(DisplayName);
+        model = QPATHTOF(t87_type87.p3d);
         picture = "\A3\armor_f_gamma\APC_Wheeled_03\data\UI\APC_Wheeled_03_ca.paa";
         icon = "\A3\armor_f_gamma\APC_Wheeled_03\Data\UI\map_APC_Wheeled_03_CA.paa";
         editorSubcategory = "EdSubcat_APCs";
@@ -58,7 +61,8 @@ class CfgVehicles {
 
         crew = "B_crew_F";
         typicalCargo[] = {"B_Soldier_F"};
-        transportSoldier = 2;
+        // Front observer; the rear observer is a turret (ObserverTurret) so he can look rearwards.
+        transportSoldier = 1;
         hideWeaponsCargo = 1;
         cargoAction[] = {"passenger_apc_narrow_generic03", "passenger_apc_narrow_generic01"};
         getInAction = "GetInHigh";
@@ -78,17 +82,18 @@ class CfgVehicles {
         memoryPointDriverOptics = "driverview";
         driverOpticsModel = "\A3\weapons_f\reticle\optics_empty";
 
-        // Type 87: about 15 t, 305 hp diesel, 100 km/h, not amphibious.
+        // Type 87: about 15 t, 305 PS (224 kW) at 2,700 rpm, 100 km/h, not amphibious (docs/research.md).
+        // peakTorque is set so that the torque curve gives 224 kW at redRpm.
         maxSpeed = 100;
         fuelCapacity = 24;
         canFloat = 0;
         simulation = "carx";
         enginePower = 225;
-        peakTorque = 1230;
-        maxOmega = 220;
+        peakTorque = 1050;
+        maxOmega = 283;
         minOmega = 40;
         idleRpm = 400;
-        redRpm = 2100;
+        redRpm = 2700;
         thrustDelay = 0.35;
         brakeIdleSpeed = 1.78;
         normalSpeedForwardCoef = 0.52;
@@ -115,9 +120,11 @@ class CfgVehicles {
             {0.6957, 0.9735},
             {1, 0.7522},
             {2.0435, 0}
-        };        changeGearMinEffectivity[] = {0.5, 0.15, 0.97, 0.97, 0.97, 0.97, 0.985};
+        };
+        // Real gearbox: manual, 6 forward + 1 reverse; automatic here. D6 gives about 100 km/h at redRpm.
+        changeGearMinEffectivity[] = {0.5, 0.15, 0.97, 0.97, 0.97, 0.97, 0.97, 0.985};
         class complexGearbox {
-            GearboxRatios[] = {"R1", -4.84, "N", 0, "D1", 3.43, "D2", 2.01, "D3", 1.42, "D4", 1, "D5", 0.75};
+            GearboxRatios[] = {"R1", -4.84, "N", 0, "D1", 4, "D2", 2.9, "D3", 2.1, "D4", 1.52, "D5", 1.1, "D6", 0.8};
             TransmissionRatios[] = {"High", 7.3};
             gearBoxMode = "auto";
             moveOffGear = 1;
@@ -212,6 +219,7 @@ class CfgVehicles {
         armor = 300;
         armorStructural = 4;
 
+        // Two salvos (vanilla SmokeLauncherMag) of six grenades: the real early turret has 3 tubes per side.
         smokeLauncherGrenadeCount = 6;
         smokeLauncherVelocity = 14;
         smokeLauncherOnTurret = 1;
@@ -228,11 +236,8 @@ class CfgVehicles {
                     "t87_150Rnd_25mm_HEI_shells_Tracer_Red",
                     "t87_50Rnd_25mm_APDS_shells_Tracer_Red",
                     "t87_50Rnd_25mm_APDS_shells_Tracer_Red",
-                    "200Rnd_762x51_Belt_Red",
-                    "200Rnd_762x51_Belt_Red",
-                    "200Rnd_762x51_Belt_Red",
-                    "200Rnd_762x51_Belt_Red",
-                    "200Rnd_762x51_Belt_Red"
+                    "2000Rnd_762x51_Belt_Red",
+                    "2000Rnd_762x51_Belt_Red"
                 };
                 gunBeg = "usti hlavne";
                 gunEnd = "konec hlavne";
@@ -245,14 +250,36 @@ class CfgVehicles {
                 maxCamElev = 90;
                 stabilizedInAxes = 3;
                 commanding = 1;
-                gunnerAction = "apcwheeled3_slot1_out";
+                gunnerAction = "Commander_APC_Wheeled_03_cannon_F_out";
                 gunnerInAction = "Gunner_APC_Wheeled_03_cannon_F_in";
                 gunnerGetInAction = "GetInAMV_cargo";
                 gunnerGetOutAction = "GetOutLow";
                 memoryPointsGetInGunner = "pos gunner";
                 memoryPointsGetInGunnerDir = "pos gunner dir";
-                forceHideGunner = 1;
+                // Turned in: sight only (no interior yet). Turned out: own weapon and binoculars.
+                forceHideGunner = 0;
                 gunnerForceOptics = 1;
+                isPersonTurret = 1;
+                personTurretAction = "vehicle_turnout_1";
+                LODTurnedOut = 1;
+                viewGunnerInExternal = 1;
+                minOutElev = -10;
+                maxOutElev = 25;
+                initOutElev = 0;
+                minOutTurn = -90;
+                maxOutTurn = 90;
+                initOutTurn = 0;
+                class ViewGunner {
+                    initAngleX = -10;
+                    minAngleX = -65;
+                    maxAngleX = 85;
+                    initAngleY = 0;
+                    minAngleY = -150;
+                    maxAngleY = 150;
+                    initFov = 0.9;
+                    minFov = 0.25;
+                    maxFov = 1.25;
+                };
                 inGunnerMayFire = 1;
                 outGunnerMayFire = 0;
                 memoryPointGunnerOptics = "gunnerview";
@@ -277,8 +304,29 @@ class CfgVehicles {
                         memoryPointGunnerOutOptics = "commanderview";
                         memoryPointsGetInGunner = "pos commander";
                         memoryPointsGetInGunnerDir = "pos commander dir";
-                        forceHideGunner = 1;
+                        forceHideGunner = 0;
                         gunnerForceOptics = 1;
+                        isPersonTurret = 1;
+                        personTurretAction = "vehicle_turnout_1";
+                        LODTurnedOut = 1;
+                        viewGunnerInExternal = 1;
+                        minOutElev = -10;
+                        maxOutElev = 25;
+                        initOutElev = 0;
+                        minOutTurn = -90;
+                        maxOutTurn = 90;
+                        initOutTurn = 0;
+                        class ViewGunner {
+                            initAngleX = -10;
+                            minAngleX = -65;
+                            maxAngleX = 85;
+                            initAngleY = 0;
+                            minAngleY = -150;
+                            maxAngleY = 150;
+                            initFov = 0.9;
+                            minFov = 0.25;
+                            maxFov = 1.25;
+                        };
                         gunnerAction = "Commander_APC_Wheeled_03_cannon_F_out";
                         gunnerInAction = "Commander_APC_Wheeled_03_cannon_F_in";
                         gunnerGetInAction = "GetInAMV_cargo";
@@ -300,12 +348,78 @@ class CfgVehicles {
                     };
                 };
             };
+            // Rear observer: hull rear left, looking rearwards through a periscope.
+            class ObserverTurret: NewTurret {
+                body = "obsTurret";
+                gun = "obsGun";
+                gunnerName = CSTRING(RearObserver);
+                proxyIndex = 2;
+                primaryGunner = 0;
+                primaryObserver = 0;
+                commanding = 0;
+                weapons[] = {};
+                magazines[] = {};
+                hasGunner = 1;
+                isCopilot = 0;
+                initTurn = 180;
+                minTurn = 120;
+                maxTurn = 240;
+                initElev = 0;
+                minElev = -10;
+                maxElev = 20;
+                stabilizedInAxes = 0;
+                startEngine = 0;
+                outGunnerMayFire = 0;
+                inGunnerMayFire = 0;
+                forceHideGunner = 1;
+                gunnerForceOptics = 1;
+                memoryPointGunnerOptics = "observerview";
+                gunnerOpticsModel = "\A3\weapons_f\reticle\optics_empty";
+                gunnerAction = "Commander_APC_Wheeled_03_cannon_F_out";
+                gunnerInAction = "Commander_APC_Wheeled_03_cannon_F_in";
+                gunnerGetInAction = "GetInAMV_cargo";
+                gunnerGetOutAction = "GetOutLow";
+                memoryPointsGetInGunner = "pos observer";
+                memoryPointsGetInGunnerDir = "pos observer dir";
+                class ViewOptics {
+                    initAngleX = 0;
+                    minAngleX = -30;
+                    maxAngleX = 30;
+                    initAngleY = 0;
+                    minAngleY = -100;
+                    maxAngleY = 100;
+                    initFov = 0.5;
+                    minFov = 0.5;
+                    maxFov = 0.5;
+                    visionMode[] = {"Normal"};
+                };
+                class ViewGunner: ViewOptics {};
+                class Turrets {};
+            };
         };
 
         class AnimationSources: AnimationSources {
             class revolving_cannon {
                 source = "revolving";
                 weapon = "t87_autocannon_25mm";
+            };
+        };
+
+        // Carried in the real vehicle: an 84 mm Carl Gustaf recoilless rifle; the MAAWS stands in for it.
+        class TransportWeapons {
+            class _xx_launch_MRAWS_olive_F {
+                weapon = "launch_MRAWS_olive_F";
+                count = 1;
+            };
+        };
+        class TransportMagazines {
+            class _xx_MRAWS_HEAT_F {
+                magazine = "MRAWS_HEAT_F";
+                count = 4;
+            };
+            class _xx_MRAWS_HE_F {
+                magazine = "MRAWS_HE_F";
+                count = 2;
             };
         };
 
@@ -363,6 +477,7 @@ class CfgVehicles {
         scopeCurator = 2;
         side = 1;
         faction = "t87_jgsdf";
+        editorPreview = QPATHTOF(data\ui\t87_type87_b.jpg);
     };
 };
 
@@ -374,14 +489,14 @@ class CfgWeapons {
     };
     // Oerlikon KBA 25 mm, built on the vanilla 30 mm (same fire modes and rate of fire).
     class t87_autocannon_25mm: autocannon_30mm_CTWS {
-        author = "Andx";
-        displayName = "Oerlikon KBA 25 mm";
+        author = AUTHOR;
+        displayName = CSTRING(Autocannon);
         class HE: HE {
-            displayName = "Oerlikon KBA 25 mm";
+            displayName = CSTRING(Autocannon);
             magazines[] = {"t87_150Rnd_25mm_HEI_shells_Tracer_Red"};
         };
         class AP: AP {
-            displayName = "Oerlikon KBA 25 mm";
+            displayName = CSTRING(Autocannon);
             magazines[] = {"t87_50Rnd_25mm_APDS_shells_Tracer_Red"};
         };
     };
@@ -391,8 +506,8 @@ class CfgMagazines {
     class 140Rnd_30mm_MP_shells_Tracer_Red;
     class 60Rnd_30mm_APFSDS_shells_Tracer_Red;
     class t87_150Rnd_25mm_HEI_shells_Tracer_Red: 140Rnd_30mm_MP_shells_Tracer_Red {
-        author = "Andx";
-        displayName = "25 mm HEI-T";
+        author = AUTHOR;
+        displayName = CSTRING(HEI);
         displayNameShort = "HEI-T";
         displayNameMFDFormat = "HEI-T";
         ammo = "t87_B_25mm_HEI_Tracer_Red";
@@ -400,8 +515,8 @@ class CfgMagazines {
         count = 150;
     };
     class t87_50Rnd_25mm_APDS_shells_Tracer_Red: 60Rnd_30mm_APFSDS_shells_Tracer_Red {
-        author = "Andx";
-        displayName = "25 mm APDS-T";
+        author = AUTHOR;
+        displayName = CSTRING(APDS);
         displayNameShort = "APDS-T";
         displayNameMFDFormat = "APDS-T";
         ammo = "t87_B_25mm_APDS_Tracer_Red";

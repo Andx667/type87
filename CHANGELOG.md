@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+<!-- `hemtt publish` looks up the entry whose heading exactly
+matches the current project version (see .hemtt/project.toml's
+[version] / addons/main/script_version.hpp) -- so before publishing,
+rename "[Unreleased]" below to "[X.Y.Z] - YYYY-MM-DD" matching that
+version, and start a fresh empty [Unreleased] section above it. -->
+
+## [Unreleased]
+
+### Added
+
+* Type 87 - Add the Type 87 RCV for BLUFOR (faction JGSDF): 6x6 armoured car with a 25 mm Oerlikon KBA, coaxial machine gun, smoke launchers and a crew of five by Andx

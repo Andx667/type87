@@ -1,6 +1,20 @@
-.hemttout/
-releases/
+*.pbo
+.hemttout
+hemtt
+hemtt.exe
+*.biprivatekey
+*.hemttprivatekey
+releases
+
+# docs build
+site/
+
+# python
+__pycache__/
+
+# blender backups
 *.blend1
 *.blend@
+
 # Generated from source/textures by tools/convert_textures.py
 source/textures_arma/

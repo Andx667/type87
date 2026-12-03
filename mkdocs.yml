@@ -1,0 +1,81 @@
+# Read by Zensical (https://zensical.org), which builds the docs. MkDocs reads it as well.
+site_name: Type 87 RCV Documentation
+site_description: Documentation for the Type 87 RCV mod for Arma 3
+site_url: https://andx667.github.io/type87/
+
+repo_url: https://github.com/Andx667/type87
+repo_name: Andx667/type87
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  # TEMPLATE: "classic" keeps the Material look, Zensical's default is a newer one.
+  variant: classic
+  language: en
+  # docs/icon.png is rendered by tools/promo/build_promo.py (mod_logo)
+  logo: icon.png
+  favicon: icon.png
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+  features:
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.top
+    - navigation.path
+    - navigation.indexes
+    - content.action.edit
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+    - search.share
+
+plugins:
+  - privacy
+  - search
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - attr_list
+  - admonition
+  - def_list
+  - abbr
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+      use_pygments: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+
+nav:
+  - Home: index.md
+  - Type 87 RCV: type87.md
+  - The real vehicle: research.md

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="t87">
+    <Package name="type87">
+        <Key ID="STR_t87_type87_APDS">
+            <English>25 mm APDS-T</English>
+            <German>25 mm APDS-T</German>
+            <Japanese>25mm APDS-T</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_Autocannon">
+            <English>Oerlikon KBA 25 mm</English>
+            <German>Oerlikon KBA 25 mm</German>
+            <Japanese>エリコン KBA 25mm機関砲</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_DisplayName">
+            <English>Type 87 RCV</English>
+            <German>Typ 87 RCV</German>
+            <Japanese>87式偵察警戒車</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_Faction">
+            <English>JGSDF</English>
+            <German>JGSDF</German>
+            <Japanese>陸上自衛隊</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_HEI">
+            <English>25 mm HEI-T</English>
+            <German>25 mm HEI-T</German>
+            <Japanese>25mm HEI-T</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_RearObserver">
+            <English>Rear observer</English>
+            <German>Beobachter hinten</German>
+            <Japanese>後部監視員</Japanese>
+        </Key>
+    </Package>
+</Project>

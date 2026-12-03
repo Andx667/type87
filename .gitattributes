@@ -1,3 +1,12 @@
+# Sources
+*.cpp text diff=cpp linguist-language=cpp
+*.hpp text diff=cpp linguist-language=cpp
+*.rhai text diff=rust linguist-language=rust
+*.jpg binary
+# Linguistics
+# Exclude included files from stats
+include/* linguist-vendored
+# Binaries in Git LFS
 *.blend filter=lfs diff=lfs merge=lfs -text
 *.p3d filter=lfs diff=lfs merge=lfs -text
 *.paa filter=lfs diff=lfs merge=lfs -text

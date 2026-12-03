@@ -1,0 +1,11 @@
+[default]
+workshop = [
+    "450814997",  # CBA_A3
+    "1779063631", # Zeus Enhanced, for testing: place and remote control units
+    "3499977893", # Advanced Developer Tools, for testing: debug console and config viewer
+]
+parameters = [
+    "-skipIntro",
+    "-noSplash",
+    "-showScriptErrors",
+]

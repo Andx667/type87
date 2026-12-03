@@ -1,0 +1,226 @@
+{
+ "scene": {
+  "sun": {
+   "azimuth": -40,
+   "elevation": 32,
+   "strength": 4.0
+  },
+  "sky": 0.25,
+  "exposure": 0,
+  "samples": 256
+ },
+ "shots": {
+  "preview": {
+   "camera": {
+    "loc": [
+     -6.0,
+     6.4,
+     2.3
+    ],
+    "target": [
+     0,
+     0.1,
+     0.35
+    ],
+    "lens": 44,
+    "fstop": 8
+   },
+   "size": [
+    1024,
+    1024
+   ],
+   "title": {
+    "x": 512,
+    "y": 820,
+    "size": 100,
+    "anchor": "mt",
+    "fade": "bottom",
+    "fade_length": 0.42,
+    "fade_strength": 0.9
+   }
+  },
+  "banner": {
+   "camera": {
+    "loc": [
+     -10.5,
+     7.5,
+     1.9
+    ],
+    "target": [
+     1.8,
+     2.2,
+     1.0
+    ],
+    "lens": 35,
+    "fstop": 8
+   },
+   "size": [
+    1920,
+    640
+   ],
+   "title": {
+    "x": 80,
+    "y": 70,
+    "size": 104,
+    "anchor": "lt",
+    "fade": "left",
+    "fade_length": 0.5,
+    "fade_strength": 0.75
+   }
+  },
+  "gallery_1_front": {
+   "camera": {
+    "loc": [
+     -6.5,
+     9.0,
+     1.7
+    ],
+    "target": [
+     0,
+     0.3,
+     1.1
+    ],
+    "lens": 40,
+    "fstop": 8
+   },
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "gallery_2_rear": {
+   "camera": {
+    "loc": [
+     7.0,
+     -8.5,
+     2.4
+    ],
+    "target": [
+     0,
+     -0.2,
+     1.1
+    ],
+    "lens": 40,
+    "fstop": 8
+   },
+   "size": [
+    1920,
+    1080
+   ],
+   "sun": {
+    "azimuth": 140,
+    "elevation": 30,
+    "strength": 4.0
+   }
+  },
+  "gallery_3_turret": {
+   "camera": {
+    "loc": [
+     -3.0,
+     4.2,
+     3.4
+    ],
+    "target": [
+     0,
+     0.6,
+     2.2
+    ],
+    "lens": 50,
+    "fstop": 5.6
+   },
+   "size": [
+    1920,
+    1080
+   ],
+   "turret": -20
+  },
+  "gallery_4_side": {
+   "camera": {
+    "loc": [
+     -12.0,
+     0.4,
+     1.4
+    ],
+    "target": [
+     0,
+     0.2,
+     1.3
+    ],
+    "lens": 55,
+    "fstop": 11
+   },
+   "size": [
+    1920,
+    1080
+   ],
+   "sun": {
+    "azimuth": -70,
+    "elevation": 35,
+    "strength": 4.0
+   }
+  },
+  "editor_preview": {
+   "camera": {
+    "loc": [
+     -7.5,
+     8.0,
+     2.6
+    ],
+    "target": [
+     0,
+     0.2,
+     1.1
+    ],
+    "lens": 45,
+    "fstop": 8
+   },
+   "size": [
+    455,
+    256
+   ],
+   "jpg": "addons/type87/data/ui/t87_type87_b.jpg"
+  },
+  "mod_picture": {
+   "camera": {
+    "loc": [
+     -10.5,
+     7.5,
+     1.9
+    ],
+    "target": [
+     0.9,
+     1.2,
+     1.0
+    ],
+    "lens": 35,
+    "fstop": 8
+   },
+   "size": [
+    2048,
+    1024
+   ],
+   "paa": "picture_co.paa"
+  },
+  "mod_logo": {
+   "camera": {
+    "loc": [
+     -7.5,
+     8.0,
+     2.6
+    ],
+    "target": [
+     0,
+     0.2,
+     1.2
+    ],
+    "lens": 60
+   },
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "paa": "icon_ca.paa"
+  }
+ }
+}

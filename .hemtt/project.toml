@@ -4,24 +4,19 @@ prefix = "t87"
 mainprefix = "z"
 
 [version]
-major = 0
-minor = 1
-patch = 0
-build = 0
+path = "addons/main/script_version.hpp"
 git_hash = 0
+
+[hemtt.publish]
+description = "workshop/steam_description.md"
+changelog = "CHANGELOG.md"
 
 [files]
 include = [
     "mod.cpp",
+    "meta.cpp",
+    "LICENSE",
     "README.md",
-]
-
-[hemtt.launch.default]
-workshop = []
-dlc = []
-optionals = []
-parameters = [
-    "-skipIntro",
-    "-noSplash",
-    "-showScriptErrors",
+    "img/icon_ca.paa",
+    "img/picture_co.paa",
 ]
