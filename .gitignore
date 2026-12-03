@@ -18,3 +18,6 @@ __pycache__/
 
 # Generated from source/textures by tools/convert_textures.py
 source/textures_arma/
+
+# Eden / HEMTT temporary copies of the test mission
+.hemtt/missions/~*
