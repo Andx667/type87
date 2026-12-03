@@ -1,0 +1,27 @@
+name = "Type 87 RCV"
+author = "Andx"
+prefix = "t87"
+mainprefix = "z"
+
+[version]
+major = 0
+minor = 1
+patch = 0
+build = 0
+git_hash = 0
+
+[files]
+include = [
+    "mod.cpp",
+    "README.md",
+]
+
+[hemtt.launch.default]
+workshop = []
+dlc = []
+optionals = []
+parameters = [
+    "-skipIntro",
+    "-noSplash",
+    "-showScriptErrors",
+]
