@@ -3,7 +3,7 @@
 Arma 3 mod built on CBA, packaged with HEMTT. It runs inside large modsets next to other mods and must load cleanly beside them; other mods and missions should be able to build on it.
 
 - **Prefix**: `t87` (globals `t87_<component>_*`, classnames `t87_*`)
-- **Docs**: `docs/` (Zensical/MkDocs); real-vehicle research in `docs/research.md`, open work in `TODO.md`
+- **Docs**: Markdown in `docs/` (no docs site): player guide `docs/type87.md`, real-vehicle research in `docs/research.md`, open work in `TODO.md`
 - **Hard dependency**: CBA_A3. ACE3 and ACRE2 only in compat addons (`addons/compat_<mod>/`)
 - **Scope**: the JGSDF Type 87 reconnaissance and patrol vehicle; values follow the real vehicle (`docs/research.md`) unless a gameplay reason is written down
 - **Assets**: "Type 87 ARV" by Mikhail_Zelenov (Sketchfab, CC BY 4.0), credited wherever the mod is published. Blender source `type87_work.blend` (collection `Type87` = parts, `P3D` = LODs, exported with Arma 3 Object Builder); textures via `tools/convert_textures.py`; promo images via `tools/promo/build_promo.py`

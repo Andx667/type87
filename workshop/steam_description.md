@@ -15,7 +15,7 @@
 - Smoke launchers, and an 84 mm recoilless rifle (MAAWS) in the cargo, as the real crew carries one
 - Driving values from the real vehicle: 15 t, 305 PS, six forward gears, 100 km/h, not amphibious
 
-How to use it: [Documentation](https://andx667.github.io/type87/)
+Crew seats, weapons and what isn't done yet: [Vehicle guide](https://github.com/Andx667/type87/blob/main/docs/type87.md)
 
 *The preview and gallery images are renders of the mod's model, not in-game footage.*
 

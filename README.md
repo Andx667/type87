@@ -22,7 +22,7 @@ __Type 87 RCV__ (T87) adds the Japan Ground Self-Defense Force's Type 87 reconna
 
 The project is entirely __open-source__ and any contributions are welcome.
 
-Documentation: <https://andx667.github.io/type87/>
+Vehicle guide (crew seats, weapons, what isn't done yet): [docs/type87.md](./docs/type87.md)
 Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features

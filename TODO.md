@@ -22,4 +22,4 @@
 - [ ] Crew: seat proxies, driver/gunner/commander view LODs, turning out, passenger seats
 - [x] Own editor preview (rendered by `tools/promo/build_promo.py`)
 - [ ] Own picture and map icon (currently the Gorgon's)
-- [ ] GitHub setup once the repo goes public: branch protection, release-drafter labels, Pages for the docs, Workshop ID in `meta.cpp`/README (see the radio suite's SETUP.md)
+- [ ] Once published on the Workshop: its ID in `meta.cpp` and a Workshop badge in the README

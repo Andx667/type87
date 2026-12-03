@@ -6,8 +6,7 @@ Run from the repository root:
 
 Opens type87_work.blend in Blender and renders the full-detail parts on open ground (scene.py),
 so the images follow model changes. Shots are in shots.json; shots with a "title" get the mod
-name drawn on, shots with a "paa" are written as that PAA for mod.cpp (logo and picture; the
-transparent logo also as docs/icon.png for the docs site), shots with a "jpg" are written to
+name drawn on, shots with a "paa" are written as that PAA for mod.cpp (logo and picture), shots with a "jpg" are written to
 that path instead of img/ (the editor preview). --percent and --samples make quick test renders.
 Needs Blender, Arma 3 Tools (ImageToPAA) and Pillow; the title font is Windows' Bahnschrift.
 """
@@ -109,7 +108,6 @@ def main(names, overrides):
                     square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
                     square.paste(image, ((side - image.width) // 2, (side - image.height) // 2))
                     image = square.resize((512, 512), Image.LANCZOS)
-                    image.save(os.path.join(ROOT, "docs", "icon.png"))
                 png = os.path.join(tmp, f"{name}_paa.png")
                 image.save(png)
                 to_paa(png, os.path.join(IMG, paa))
