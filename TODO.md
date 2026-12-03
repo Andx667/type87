@@ -7,6 +7,13 @@
   - [ ] Real version: period-correct sights, vision modes and fire control
   - [ ] Modernized version: current sights (thermal, FCS) like the vanilla Gorgon
   - [ ] Modernized version: rear view camera for the driver
+- [ ] Hideable external gear: in the garage and Eden's "Edit vehicle appearance", and taken off with ACE's animation interaction
+  - Gear on the model (Blender coordinates, front = +Y): two jerry cans on the rear plate, centre (x ≈ 0, y ≈ -2.75, z ≈ 1.2 and 1.7); tools on the left hull side above the wheels: two long bars (crowbar / pick handle, y ≈ 0 to 1.2) and a pick or sledgehammer hanging vertically at the rear (y ≈ -2.4); a coiled orange tow cable on the left side (y ≈ -1.8 to -2.1). The rear ladder (right, x ≈ 0.5) stays, it's part of the hull. Check the right side and the front for more before starting
+  - Model: split each group out of the hull by loose parts into its own named selection (`gear_jerrycans`, `gear_tools`, `gear_cable`) in LODs 1, 2, 4 and 8 (also Fire Geometry if it's in there), plus a memory point per group (`gear_*_pos`) for the ACE action
+  - `model.cfg`: one `type = "hide"` animation per group, source `hide_<group>`, `hideValue = 1`
+  - Config (main addon): `AnimationSources` `hide_<group>` with `source = "user"`, `animPeriod = 0`, `initPhase = 0` and a `displayName` (stringtable), so they show up in the garage. Optionally `animationList[]` to randomise
+  - ACE (subaddon `addons/compat_ace/`, `skipWhenMissingDependencies = 1`): `class ace_interaction_anims` with one class per source: `phase = 1`, `selections[] = {"gear_*_pos"}` (memory points avoid Arma's model recentring offset), `items[]`, `name`, `text`, `duration`. Items: tools → `ACE_EntrenchingTool` (no ACE pick or crowbar), cable → an ACE rope (`ACE_rope*`, for ACE towing); jerry cans → check what `ace_refuel` spawns as a usable jerry can (`Land_CanisterFuel_F` with fuel?), otherwise leave them garage-only
+  - Reference: [ACE interaction menu framework, animation interactions](https://ace3.acemod.org/wiki/framework/interactionmenu-framework)
 - [ ] Non-Japanese generic camouflage pattern
 - [ ] ACE integration where possible
 - [ ] ACRE integration where possible
