@@ -21,6 +21,11 @@
             <German>JGSDF</German>
             <Japanese>陸上自衛隊</Japanese>
         </Key>
+        <Key ID="STR_t87_type87_FrontObserver">
+            <English>Front observer</English>
+            <German>Beobachter vorn</German>
+            <Japanese>前部監視員</Japanese>
+        </Key>
         <Key ID="STR_t87_type87_HEI">
             <English>25 mm HEI-T</English>
             <German>25 mm HEI-T</German>

@@ -60,19 +60,13 @@ class CfgVehicles {
         accuracy = 0.25;
 
         crew = "B_crew_F";
-        typicalCargo[] = {"B_Soldier_F"};
-        // Front observer; the rear observer is a turret (ObserverTurret) so he can look rearwards.
-        transportSoldier = 1;
-        hideWeaponsCargo = 1;
-        cargoAction[] = {"passenger_apc_narrow_generic03", "passenger_apc_narrow_generic01"};
+        typicalCargo[] = {};
+        // Both observers are turrets (FrontObserverTurret, ObserverTurret) so they get a periscope view.
+        transportSoldier = 0;
         getInAction = "GetInHigh";
         getOutAction = "GetOutHigh";
-        cargoGetInAction[] = {"GetInAMV_cargo"};
-        cargoGetOutAction[] = {"GetOutLow"};
         memoryPointsGetInDriver = "pos driver";
         memoryPointsGetInDriverDir = "pos driver dir";
-        memoryPointsGetInCargo = "pos cargo";
-        memoryPointsGetInCargoDir = "pos cargo dir";
 
         // No crew proxies or view LODs yet: crew stays hidden and looks through optics.
         driverAction = "Driver_APC_Wheeled_03_cannon_F_out";
@@ -80,7 +74,8 @@ class CfgVehicles {
         forceHideDriver = 1;
         driverForceOptics = 1;
         memoryPointDriverOptics = "driverview";
-        driverOpticsModel = "\A3\weapons_f\reticle\optics_empty";
+        // Three periscope blocks in the driver's hatch (view masks built by tools/optics/).
+        driverOpticsModel = QPATHTOF(t87_optics_driver.p3d);
 
         // Type 87: about 15 t, 305 PS (224 kW) at 2,700 rpm, 100 km/h, not amphibious (docs/research.md).
         // peakTorque is set so that the torque curve gives 224 kW at redRpm.
@@ -250,8 +245,9 @@ class CfgVehicles {
                 maxCamElev = 90;
                 stabilizedInAxes = 3;
                 commanding = 1;
-                gunnerAction = "Commander_APC_Wheeled_03_cannon_F_out";
-                gunnerInAction = "Gunner_APC_Wheeled_03_cannon_F_in";
+                // Vanilla poses made for the crew_tank01 proxies in the model (as BWMod's Puma does).
+                gunnerAction = "crew_tank01_out";
+                gunnerInAction = "crew_tank01_in";
                 gunnerGetInAction = "GetInAMV_cargo";
                 gunnerGetOutAction = "GetOutLow";
                 memoryPointsGetInGunner = "pos gunner";
@@ -299,6 +295,11 @@ class CfgVehicles {
                 };
                 class Turrets: Turrets {
                     class CommanderOptics: CommanderOptics {
+                        // Own bones: the vanilla obsTurret/obsGun belong to the rear observer here.
+                        body = "comTurret";
+                        gun = "comGun";
+                        animationSourceBody = "comTurret";
+                        animationSourceGun = "comGun";
                         animationSourceHatch = "hatchCommander";
                         memoryPointGunnerOptics = "commanderview";
                         memoryPointGunnerOutOptics = "commanderview";
@@ -327,8 +328,8 @@ class CfgVehicles {
                             minFov = 0.25;
                             maxFov = 1.25;
                         };
-                        gunnerAction = "Commander_APC_Wheeled_03_cannon_F_out";
-                        gunnerInAction = "Commander_APC_Wheeled_03_cannon_F_in";
+                        gunnerAction = "crew_tank01_out";
+                        gunnerInAction = "crew_tank01_in";
                         gunnerGetInAction = "GetInAMV_cargo";
                         gunnerGetOutAction = "GetOutLow";
                         gunnerOpticsModel = "\A3\weapons_f\reticle\Optics_Commander_02_F";
@@ -348,7 +349,7 @@ class CfgVehicles {
                     };
                 };
             };
-            // Rear observer: hull rear left, looking rearwards through a periscope.
+            // Rear observer: hull rear left, looking rearwards through a fixed periscope just behind the turret.
             class ObserverTurret: NewTurret {
                 body = "obsTurret";
                 gun = "obsGun";
@@ -361,9 +362,10 @@ class CfgVehicles {
                 magazines[] = {};
                 hasGunner = 1;
                 isCopilot = 0;
-                initTurn = 180;
-                minTurn = 120;
-                maxTurn = 240;
+                // Fixed: the bone obsTurret in model.cfg already faces rearwards at 0.
+                initTurn = 0;
+                minTurn = 0;
+                maxTurn = 0;
                 initElev = 0;
                 minElev = -10;
                 maxElev = 20;
@@ -374,7 +376,7 @@ class CfgVehicles {
                 forceHideGunner = 1;
                 gunnerForceOptics = 1;
                 memoryPointGunnerOptics = "observerview";
-                gunnerOpticsModel = "\A3\weapons_f\reticle\optics_empty";
+                gunnerOpticsModel = QPATHTOF(t87_optics_observer.p3d);
                 gunnerAction = "Commander_APC_Wheeled_03_cannon_F_out";
                 gunnerInAction = "Commander_APC_Wheeled_03_cannon_F_in";
                 gunnerGetInAction = "GetInAMV_cargo";
@@ -388,19 +390,40 @@ class CfgVehicles {
                     initAngleY = 0;
                     minAngleY = -100;
                     maxAngleY = 100;
-                    initFov = 0.5;
-                    minFov = 0.5;
-                    maxFov = 0.5;
+                    // Wide like the driver's periscope view; the view mask scales with it.
+                    initFov = 0.7;
+                    minFov = 0.7;
+                    maxFov = 0.7;
                     visionMode[] = {"Normal"};
                 };
                 class ViewGunner: ViewOptics {};
                 class Turrets {};
+            };
+            // Front observer: hull front left, looking ahead through his hatch periscope.
+            class FrontObserverTurret: ObserverTurret {
+                body = "";
+                gun = "";
+                gunnerName = CSTRING(FrontObserver);
+                proxyIndex = 3;
+                initTurn = 0;
+                minTurn = 0;
+                maxTurn = 0;
+                initElev = 0;
+                minElev = 0;
+                maxElev = 0;
+                memoryPointGunnerOptics = "frontobserverview";
+                memoryPointsGetInGunner = "pos cargo";
+                memoryPointsGetInGunnerDir = "pos cargo dir";
             };
         };
 
         class AnimationSources: AnimationSources {
             class revolving_cannon {
                 source = "revolving";
+                weapon = "t87_autocannon_25mm";
+            };
+            class recoil_source {
+                source = "reload";
                 weapon = "t87_autocannon_25mm";
             };
         };

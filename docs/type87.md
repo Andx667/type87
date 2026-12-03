@@ -6,11 +6,11 @@ The Type 87 reconnaissance and patrol vehicle is the JGSDF's wheeled scout car, 
 
 | Seat | Where | What they do |
 | --- | --- | --- |
-| Driver | hull front right | drives; always turned in, looks through his periscope |
+| Driver | hull front right | drives; always turned in, looks through his three hatch periscopes |
 | Gunner | turret left | 25 mm cannon and coaxial machine gun; can turn out |
 | Commander | turret right | commander's sight and smoke launchers; can turn out |
-| Rear observer | hull rear left | watches the rear through a periscope that turns 60° to either side |
-| Front observer | hull front left | passenger seat |
+| Rear observer | hull rear left | watches the rear through a fixed periscope just behind the turret |
+| Front observer | hull front left | watches ahead through his hatch periscope |
 
 Turned out, the gunner and commander use their own weapons and binoculars. They can't fire the vehicle's weapons while turned out.
 
