@@ -258,6 +258,8 @@ class CfgVehicles {
                 memoryPointsGetInGunnerDir = "pos gunner dir";
                 // Turned in: sight only (no interior yet). Turned out: own weapon and binoculars.
                 forceHideGunner = 0;
+                // Turned in the crew sits below the hatch, hidden; the proxies are placed for turning out.
+                hideProxyInCombat = 1;
                 gunnerForceOptics = 1;
                 isPersonTurret = 1;
                 personTurretAction = "vehicle_turnout_1";
@@ -310,6 +312,8 @@ class CfgVehicles {
                         memoryPointsGetInGunner = "pos commander";
                         memoryPointsGetInGunnerDir = "pos commander dir";
                         forceHideGunner = 0;
+                        // Turned in the crew sits below the hatch, hidden; the proxies are placed for turning out.
+                        hideProxyInCombat = 1;
                         gunnerForceOptics = 1;
                         isPersonTurret = 1;
                         personTurretAction = "vehicle_turnout_1";
