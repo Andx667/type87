@@ -1,0 +1,4 @@
+briefingName = "Type 87 RCV test";
+author = "Andx";
+overviewText = "Both versions of the Type 87 RCV with targets for the sights, sensors and datalink, and a row of vehicles at doubling distances for the LODs.";
+enableDebugConsole = 2;
