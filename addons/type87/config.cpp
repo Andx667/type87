@@ -644,6 +644,8 @@ class CfgVehicles {
         };
         incomingMissileDetectionSystem = 16;
         enableGPS = 1;
+        // Driver's readout: the Slammer driver's horizontal compass, heading and turret position.
+        driverWeaponsInfoType = "RscOptics_MBT_01_driver";
         class Components: Components {
             class VehicleSystemsDisplayManagerComponentLeft: VehicleSystemsTemplateLeftDriver {};
             class VehicleSystemsDisplayManagerComponentRight: VehicleSystemsTemplateRightDriver {};

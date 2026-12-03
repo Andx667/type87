@@ -40,7 +40,7 @@ The **Type 87 RCV** has the real vehicle's 1987 equipment. The **Type 87 RCV Kai
 | Lead on moving targets | aim off by eye | computed by the fire control |
 | Gun stabilisation | none: the sight moves with the hull | stabilised |
 | Commander's sight | day only, 5x and 12x with the gunner's reticle (marks every 5 mils at 5x, every 2 mils at 12x), laser rangefinder, not stabilised | day, night vision, thermal, stabilised |
-| Driver | periscopes, night vision | periscopes, night vision, thermal |
+| Driver | periscopes, night vision, no compass | periscopes, night vision, thermal, compass and heading |
 | Observers | periscopes, day only | periscopes with night vision |
 | Missile warning | none | yes |
 | GPS and screen panels (minimap, sensors, crew feeds) | none | yes |

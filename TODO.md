@@ -20,13 +20,14 @@
   | Missile warning | off (`incomingMissileDetectionSystem = 0`) | on (vanilla) |
   | Sensors, datalink | none | visual and IR sensors, sends and receives targets, reports own position |
   | Screen panels (sensors, minimap, crew) | none | vanilla |
-  | Crew readout (`unitInfoType`) | own trimmed readout: speed, damage boxes, turret direction for gunner/commander; no heading compass, no gear | vanilla `RscUnitInfoTank` (compass, speed, gear, turret direction) |
+  | Crew readout (`unitInfoType`) | `RscUnitInfoTank`: speed, damage boxes | same |
+  | Driver readout (`driverWeaponsInfoType`) | none: no compass | Slammer driver's `RscOptics_MBT_01_driver` (horizontal compass, heading, turret position) |
   | Sight readouts (`turretInfoType`) | gunner: hand-set sight distance; commander: laser range | Gorgon readouts |
   | GPS / minimap (`enableGPS`) | off | on |
 
   - [x] 1. Split the classes, add the Kai's display name (no behaviour change)
   - [x] 2. Strip the real version: no thermal, no rangefinder/fire control, no stabilisation, missile warning off, panels removed, GPS off, NVG for gunner and driver; real rate of fire. Kai: thermal for the driver, NVG for the observers
-  - [ ] 2a. Crew readout: the vanilla readouts (`unitInfoType`) hold no heading compass, so the driver's compass comes from elsewhere. Find out where (screenshot of it in game), then decide whether the real version can drop it. Both use `RscUnitInfoTank` for now (speed, damage boxes, sight range)
+  - [x] 2a. Driver compass: it comes from the vehicle's `driverWeaponsInfoType` (as PzGrenBtl 402 sets for drivers), not `unitInfoType` or a vehicle-level `turretInfoType` (tried first: no compass). The real version sets none; the Kai uses the Slammer driver's readout
   - [x] 3a. Minimal sight readouts for the real version (`t87_type87_RscOptics_gunner`/`_commander`: turret indicator, gunner also the sight range, commander the laser range)
   - [x] 3. Real gunner reticle: 3x and 8x (no source for the magnification), aim chevron with lead ticks; mil scale to check in game
   - [ ] 4. Kai systems: sensors and datalink
