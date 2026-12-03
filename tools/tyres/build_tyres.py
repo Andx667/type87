@@ -84,7 +84,7 @@ def face_uvs(faces, uvl, centre, mid):
                          v0 + (v1 - v0) * min(max((a + 0.2) / 0.4, 0), 1))
 
 
-def build_wheel(bm, dl, uvl, groups, centre, mid, seg, stations, mat_index):
+def build_wheel(bm, dl, uvl, groups, centre, mid, seg, stations, mat_index, bars=BARS):
     cy, cz = centre
     new_faces = []
 
@@ -110,10 +110,10 @@ def build_wheel(bm, dl, uvl, groups, centre, mid, seg, stations, mat_index):
         f.smooth = True
     new_faces += carcass
 
-    # bars
-    pitch = 2 * math.pi / BARS
-    for side in (1, -1):
-        for b in range(BARS):
+    # bars (per side; 0 = none, for far LODs)
+    pitch = 2 * math.pi / max(bars, 1)
+    for side in (1, -1) if bars else ():
+        for b in range(bars):
             th0 = b * pitch + (pitch / 2 if side < 0 else 0)
             sects = []
             for i in range(stations):
