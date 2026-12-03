@@ -1,6 +1,6 @@
 """Build a periscope view mask model (a flat textured plane) with Arma 3 Object Builder.
 
-Usage: blender -b --python mask_p3d.py -- <driver|observer> <output.p3d>
+Usage: blender -b --python mask_p3d.py -- <driver|observer|gunner_w|gunner_n|commander_w|commander_n> <output.p3d>
 
 One plane at depth 0 with the whole mask texture (mask_texture.py) mapped onto it, inside a
 plain black frame. The game scales an optics model by its extent: measured in game, a 16:9

@@ -34,17 +34,18 @@ The **Type 87 RCV** has the real vehicle's 1987 equipment. The **Type 87 RCV Kai
 
 | | Type 87 RCV | Type 87 RCV Kai |
 | --- | --- | --- |
-| Gunner's sight | day and night vision (image intensifier) | day, night vision, thermal |
+| Gunner's sight | day and night vision (image intensifier), 3x and 8x | day, night vision, thermal, three zoom levels |
+| Gunner's reticle | aim chevron with lead marks (every 10 mils at 3x, every 5 mils at 8x; long marks every second) | Gorgon reticle |
 | Ranging | by hand: set the sight range with Page Up/Down | laser rangefinder, automatic ranging |
 | Lead on moving targets | aim off by eye | computed by the fire control |
 | Gun stabilisation | none: the sight moves with the hull | stabilised |
-| Commander's sight | day only, not stabilised | day, night vision, thermal, stabilised |
+| Commander's sight | day only, 5x and 12x with the gunner's reticle (marks every 5 mils at 5x, every 2 mils at 12x), laser rangefinder, not stabilised | day, night vision, thermal, stabilised |
 | Driver | periscopes, night vision | periscopes, night vision, thermal |
 | Observers | periscopes, day only | periscopes with night vision |
 | Missile warning | none | yes |
 | GPS and screen panels (minimap, sensors, crew feeds) | none | yes |
 
-Both show the crew readout with speed, damage and the sight range. The gunner's sight picture is still the Gorgon's on both; a plain period reticle for the real version is planned.
+Both show the crew readout with speed and damage. In the Type 87 RCV's sights only the turret position, the gunner's set sight range and the commander's laser range (Lase range key) are shown; the commander reads the range and the gunner sets it with Page Up/Down; the Kai's show the Gorgon's digital readouts (heading, laser range, target speed). Switch between the real gunner's 3x and 8x with the optics mode key; the reticle's lead marks are only right at the power they are drawn for, and each power has its own.
 
 ## Mobility
 

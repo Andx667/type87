@@ -6,7 +6,7 @@ class CfgPatches {
         author = AUTHOR;
         url = "https://github.com/Andx667/type87";
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"t87_main", "A3_Armor_F_Gamma_APC_Wheeled_03", "A3_Weapons_F", "A3_Weapons_F_Tank_Launchers_MRAWS"};
+        requiredAddons[] = {"t87_main", "A3_Ui_F", "A3_Armor_F_Gamma_APC_Wheeled_03", "A3_Weapons_F", "A3_Weapons_F_Tank_Launchers_MRAWS"};
         units[] = {"t87_type87_b", "t87_type87_kai_b"};
         weapons[] = {"t87_autocannon_25mm", "t87_autocannon_25mm_kai"};
         VERSION_CONFIG;
@@ -60,6 +60,53 @@ class VehicleSystemsTemplateRightCommander;
             }; \
         }; \
     }
+
+class RscPicture;
+class RscText;
+class RscInGameUI {
+    class RscUnitInfo;
+    // Real version's sight readouts: the turret position (a mechanical indicator on the real
+    // vehicle), the gunner's hand-set sight range and the commander's laser range; no heading,
+    // target speed or modes. Both sit on the black outside the round eyepiece.
+    // The indicator is copied from the Gorgon's RscOptics_APC_Wheeled_03_gunner, with the
+    // controls group's offset added to its position, then moved left onto the black outside the
+    // real gunner's round eyepiece.
+    class GVAR(RscOptics_commander): RscUnitInfo {
+        idd = 300;
+        controls[] = {"TurretIndicator", "Distance"};
+        class TurretIndicator: RscPicture {
+            idc = 206;
+            type = 105;
+            textSize = "0.02 * SafezoneH";
+            style = 0;
+            color[] = {0.95, 0.95, 0.95, 1};
+            x = "1.5 * (0.01875 * SafezoneH) + (SafezoneX + ((SafezoneW - SafezoneH) / 2))";
+            y = "10.5 * (0.025 * SafezoneH) + SafezoneY";
+            w = "7 * (0.01875 * SafezoneH)";
+            h = "7 * (0.025 * SafezoneH)";
+            imageHull = "A3\Ui_f\data\IGUI\RscIngameUI\RscOptics\turretIndicatorHull_AAF.paa";
+            imageTurret = "A3\Ui_f\data\IGUI\RscIngameUI\RscOptics\turretIndicatorTurret_RWS.paa";
+            imageObsTurret = "A3\Ui_f\data\IGUI\RscIngameUI\RscOptics\turretIndicatorObsTurret_RWS.paa";
+            imageGun = "#(rgb,8,8,3)color(0,0,0,0)";
+        };
+        // Laser range (Lase range key), as in the Gorgon's commander readout.
+        class Distance: RscText {
+            idc = 198;
+            style = 0;
+            sizeEx = "0.032 * SafezoneH";
+            shadow = 0;
+            font = "EtelkaMonospacePro";
+            text = "";
+            x = "50.5 * (0.01875 * SafezoneH) + (SafezoneX + ((SafezoneW - SafezoneH) / 2))";
+            y = "12 * (0.025 * SafezoneH) + SafezoneY";
+            w = "5 * (0.01875 * SafezoneH)";
+            h = "1.2 * (0.025 * SafezoneH)";
+        };
+    };
+    class GVAR(RscOptics_gunner): GVAR(RscOptics_commander) {
+        controls[] = {"CA_Zeroing", "TurretIndicator"};
+    };
+};
 
 class CfgVehicles {
     class Car_F;
@@ -328,7 +375,7 @@ class CfgVehicles {
                 outGunnerMayFire = 0;
                 memoryPointGunnerOptics = "gunnerview";
                 gunnerOpticsModel = "\A3\weapons_f\reticle\Optics_Gunner_02_F";
-                turretInfoType = "RscOptics_APC_Wheeled_03_gunner";
+                turretInfoType = QGVAR(RscOptics_gunner);
                 discreteDistance[] = {100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000};
                 discreteDistanceInitIndex = 2;
                 soundServo[] = {"A3\Sounds_F\vehicles\armor\APC\noises\servo_APC_gunner.wss", 0.39810717, 1, 30};
@@ -337,15 +384,22 @@ class CfgVehicles {
                 class ViewOptics: RCWSOptics {
                     visionMode[] = {"Normal", "NVG"};
                 };
-                class OpticsIn: Optics_Gunner_APC_03 {
-                    class Wide: Wide {
+                // Two power steps, 3x and 8x (no source for the real magnification). The reticles'
+                // lead ticks are drawn for these fovs (tools/optics/mask_texture.py).
+                class OpticsIn {
+                    class Wide: RCWSOptics {
+                        initFov = 0.0833333;
+                        minFov = 0.0833333;
+                        maxFov = 0.0833333;
                         visionMode[] = {"Normal", "NVG"};
+                        gunnerOpticsModel = QPATHTOF(t87_optics_gunner_w.p3d);
+                        gunnerOpticsEffect[] = {};
                     };
-                    class Medium: Medium {
-                        visionMode[] = {"Normal", "NVG"};
-                    };
-                    class Narrow: Narrow {
-                        visionMode[] = {"Normal", "NVG"};
+                    class Narrow: Wide {
+                        initFov = 0.03125;
+                        minFov = 0.03125;
+                        maxFov = 0.03125;
+                        gunnerOpticsModel = QPATHTOF(t87_optics_gunner_n.p3d);
                     };
                 };
                 class Components: Components {
@@ -393,7 +447,7 @@ class CfgVehicles {
                         gunnerGetInAction = "GetInAMV_cargo";
                         gunnerGetOutAction = "GetOutLow";
                         gunnerOpticsModel = "\A3\weapons_f\reticle\Optics_Commander_02_F";
-                        turretInfoType = "RscOptics_APC_Wheeled_03_commander";
+                        turretInfoType = QGVAR(RscOptics_commander);
                         weapons[] = {"SmokeLauncher"};
                         magazines[] = {"SmokeLauncherMag"};
                         minElev = -25;
@@ -401,16 +455,22 @@ class CfgVehicles {
                         minTurn = -360;
                         maxTurn = 360;
                         stabilizedInAxes = 0;
-                        // Day sight only.
-                        class OpticsIn: Optics_Commander_02 {
-                            class Wide: Wide {
+                        // Day sight only, 5x and 12x (a little more than the gunner's, for spotting);
+                        // the gunner's reticle drawn for these fovs.
+                        class OpticsIn {
+                            class Wide: RCWSOptics {
+                                initFov = 0.05;
+                                minFov = 0.05;
+                                maxFov = 0.05;
                                 visionMode[] = {"Normal"};
+                                gunnerOpticsModel = QPATHTOF(t87_optics_commander_w.p3d);
+                                gunnerOpticsEffect[] = {};
                             };
-                            class Medium: Medium {
-                                visionMode[] = {"Normal"};
-                            };
-                            class Narrow: Narrow {
-                                visionMode[] = {"Normal"};
+                            class Narrow: Wide {
+                                initFov = 0.0208333;
+                                minFov = 0.0208333;
+                                maxFov = 0.0208333;
+                                gunnerOpticsModel = QPATHTOF(t87_optics_commander_n.p3d);
                             };
                         };
                         class Components {
@@ -593,10 +653,11 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 weapons[] = {"t87_autocannon_25mm_kai", "LMG_coax_ext"};
                 stabilizedInAxes = 3;
+                turretInfoType = "RscOptics_APC_Wheeled_03_gunner";
                 class ViewOptics: ViewOptics {
                     visionMode[] = {"Normal", "TI"};
                 };
-                class OpticsIn: OpticsIn {
+                class OpticsIn: Optics_Gunner_APC_03 {
                     class Wide: Wide {
                         visionMode[] = {"Normal", "NVG", "TI"};
                     };
@@ -614,7 +675,8 @@ class CfgVehicles {
                 class Turrets: Turrets {
                     class CommanderOptics: CommanderOptics {
                         stabilizedInAxes = 3;
-                        class OpticsIn: OpticsIn {
+                        turretInfoType = "RscOptics_APC_Wheeled_03_commander";
+                        class OpticsIn: Optics_Commander_02 {
                             class Wide: Wide {
                                 visionMode[] = {"Normal", "NVG", "TI"};
                             };
@@ -684,17 +746,18 @@ class CfgWeapons {
         };
     };
     // Oerlikon KBA 25 mm, built on the vanilla 30 mm (same fire modes). Real version: no fire
-    // control (no laser ranging, no lead); the sight range is set by hand (Page Up/Down).
+    // control (no laser ranging, no lead); ballisticsComputer 2 = manual zeroing, the sight
+    // range is set by hand (Page Up/Down, turret discreteDistance).
     // reloadTime 0.1 = the real 600 rds/min; set in every mode, as they inherit the vanilla 0.3.
     class t87_autocannon_25mm: autocannon_30mm_CTWS {
         author = AUTHOR;
         displayName = CSTRING(Autocannon);
-        ballisticsComputer = 0;
+        ballisticsComputer = 2;
         FCSMaxLeadSpeed = 0;
         class HE: HE {
             displayName = CSTRING(Autocannon);
             magazines[] = {"t87_150Rnd_25mm_HEI_shells_Tracer_Red"};
-            ballisticsComputer = 0;
+            ballisticsComputer = 2;
             FCSMaxLeadSpeed = 0;
             class player: player {
                 reloadTime = 0.1;
@@ -715,7 +778,7 @@ class CfgWeapons {
         class AP: AP {
             displayName = CSTRING(Autocannon);
             magazines[] = {"t87_50Rnd_25mm_APDS_shells_Tracer_Red"};
-            ballisticsComputer = 0;
+            ballisticsComputer = 2;
             FCSMaxLeadSpeed = 0;
             class player: player {
                 reloadTime = 0.1;

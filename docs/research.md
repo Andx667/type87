@@ -101,8 +101,8 @@ Doors: left side between axles 2 and 3; right side between axles 1 and 2, openin
 
 | Seat | Real | Sources | Our build |
 | --- | --- | --- | --- |
-| Gunner | day/night sight; night channel is low-light (image intensifier); aimed by hand, no automatic fire control | MOD, JAW, AT, [trafficnews](https://trafficnews.jp/post/80675/3) | day + NVG, sight range set by hand, no lead (Kai: Gorgon sight with thermal and fire control) |
-| Commander | roof-mounted sight + 6 periscopes; no night sight mentioned | AT | day only (Kai: thermal) |
+| Gunner | day/night sight; night channel is low-light (image intensifier); aimed by hand, no automatic fire control | MOD, JAW, AT, [trafficnews](https://trafficnews.jp/post/80675/3) | day + NVG, 3x and 8x, sight range set by hand, no lead (Kai: Gorgon sight with thermal and fire control) |
+| Commander | roof-mounted sight + 6 periscopes; no night sight mentioned | AT | day only, 5x/12x, laser rangefinder (Kai: thermal) |
 | Driver | periscopes; low-light night driving device | MOD, JAW, AT | three-periscope view, NVG (Kai: also thermal) |
 | Stabilisation | the prototype had a gun stabiliser, production vehicles don't; no anti-sway device | NIC | none (Kai: both axes) |
 | Magnification, rangefinder | not found | – | – |
@@ -148,6 +148,8 @@ No source mentions a thermal sight or a laser rangefinder.
 - Kai: electronics only (sights, fire control, sensors, readouts), since the model is the same. No new weapons or ammunition.
 - Stabilisation: none on the real version (production vehicles have no stabiliser, NIC; War Thunder's wiki and forum say the same, not used as sources). The Kai is stabilised in both axes.
 - Rate of fire: the real 600 rds/min, on both versions.
+- Gunner sight magnification: not found, so 3x and 8x (two power steps like many sights of the period); the reticle is a generic aim chevron with lead ticks, not the Type 87's own.
+- Commander: laser rangefinder kept for gameplay (no source has one), so the crew can range for the hand-set gunner sight; the gunner's reticle at 5x and 12x, a little more than the gunner for spotting (no source).
 - Damage boxes (HULL, ENG, FUEL…) stay on the real version's crew readout for playability, although a 1987 crew wouldn't have them.
 - Factions: JGSDF only for now; NATO with other camouflage later.
 

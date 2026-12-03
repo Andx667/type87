@@ -10,24 +10,25 @@
   | System | Real (1987) | Kai (2035) |
   | --- | --- | --- |
   | Gunner sight | day + image intensifier (NVG), no thermal | day, NVG, thermal (current Gorgon sight) |
-  | Sight picture | plain stadia reticle (`tools/optics/`), no digital readout | Gorgon reticle and readout |
+  | Sight picture | 3x/8x, aim chevron with lead ticks (`tools/optics/`), no digital readout | Gorgon reticle and readout |
   | Ranging | manual sight settings (Page Up/Down), no laser rangefinder | laser rangefinder, automatic zeroing |
   | Lead | none | fire control computes lead |
   | Stabilisation | none (production vehicles have none) | 2-axis |
-  | Commander | day sight + periscopes, no night vision | own thermal sight with rangefinder |
+  | Commander | day sight (5x/12x, gunner's reticle) + periscopes, laser rangefinder (gameplay), no night vision | own thermal sight with rangefinder |
   | Driver | 3 periscopes + passive night device (NVG) | same + thermal; rear view camera if feasible |
   | Observers | periscopes, day only | periscopes with NVG |
   | Missile warning | off (`incomingMissileDetectionSystem = 0`) | on (vanilla) |
   | Sensors, datalink | none | visual and IR sensors, sends and receives targets, reports own position |
   | Screen panels (sensors, minimap, crew) | none | vanilla |
   | Crew readout (`unitInfoType`) | own trimmed readout: speed, damage boxes, turret direction for gunner/commander; no heading compass, no gear | vanilla `RscUnitInfoTank` (compass, speed, gear, turret direction) |
-  | Sight readouts (`turretInfoType`) | hand-set sight distance only; commander none | Gorgon readouts |
+  | Sight readouts (`turretInfoType`) | gunner: hand-set sight distance; commander: laser range | Gorgon readouts |
   | GPS / minimap (`enableGPS`) | off | on |
 
   - [x] 1. Split the classes, add the Kai's display name (no behaviour change)
   - [x] 2. Strip the real version: no thermal, no rangefinder/fire control, no stabilisation, missile warning off, panels removed, GPS off, NVG for gunner and driver; real rate of fire. Kai: thermal for the driver, NVG for the observers
   - [ ] 2a. Crew readout: the vanilla readouts (`unitInfoType`) hold no heading compass, so the driver's compass comes from elsewhere. Find out where (screenshot of it in game), then decide whether the real version can drop it. Both use `RscUnitInfoTank` for now (speed, damage boxes, sight range)
-  - [ ] 3. Real gunner reticle and minimal sight readout
+  - [x] 3a. Minimal sight readouts for the real version (`t87_type87_RscOptics_gunner`/`_commander`: turret indicator, gunner also the sight range, commander the laser range)
+  - [x] 3. Real gunner reticle: 3x and 8x (no source for the magnification), aim chevron with lead ticks; mil scale to check in game
   - [ ] 4. Kai systems: sensors and datalink
   - [ ] 5. Driver rear view camera for the Kai: check whether vanilla panels can show it, otherwise record why not
   - [ ] 6. Docs (player guide with both versions, research.md), changelog
