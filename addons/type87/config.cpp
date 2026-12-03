@@ -43,6 +43,9 @@ class VehicleSystemsTemplateLeftGunner;
 class VehicleSystemsTemplateRightGunner;
 class VehicleSystemsTemplateLeftCommander;
 class VehicleSystemsTemplateRightCommander;
+class SensorTemplateIR;
+class SensorTemplateVisual;
+class SensorTemplateDataLink;
 
 // Real version: no screen panels (minimap, sensors, crew feeds), only the empty one.
 #define NO_PANELS \
@@ -58,6 +61,27 @@ class VehicleSystemsTemplateRightCommander;
             class EmptyDisplay { \
                 componentType = "EmptyDisplayComponent"; \
             }; \
+        }; \
+    }
+
+// Kai: the vanilla panels of a crew role plus the sensor screen (the vanilla templates only have
+// the camera feeds; the Tigris adds its sensor screen the same way). The right panel opens on it.
+#define SENSOR_DISPLAY \
+    class SensorDisplay { \
+        componentType = "SensorsDisplayComponent"; \
+        range[] = {4000, 2000, 1000, 8000}; \
+        resource = "RscCustomInfoSensors"; \
+    }
+#define KAI_PANELS(ROLE) \
+    class VehicleSystemsDisplayManagerComponentLeft: VehicleSystemsTemplateLeft##ROLE { \
+        class Components: Components { \
+            SENSOR_DISPLAY; \
+        }; \
+    }; \
+    class VehicleSystemsDisplayManagerComponentRight: VehicleSystemsTemplateRight##ROLE { \
+        defaultDisplay = "SensorDisplay"; \
+        class Components: Components { \
+            SENSOR_DISPLAY; \
         }; \
     }
 
@@ -646,9 +670,53 @@ class CfgVehicles {
         enableGPS = 1;
         // Driver's readout: the Slammer driver's horizontal compass, heading and turret position.
         driverWeaponsInfoType = "RscOptics_MBT_01_driver";
+        // Datalink: shares and receives targets and reports its position (vanilla APCs have none).
+        receiveRemoteTargets = 1;
+        reportRemoteTargets = 1;
+        reportOwnPosition = 1;
         class Components: Components {
-            class VehicleSystemsDisplayManagerComponentLeft: VehicleSystemsTemplateLeftDriver {};
-            class VehicleSystemsDisplayManagerComponentRight: VehicleSystemsTemplateRightDriver {};
+            // The gunner's sight as sensors: thermal and day channel, at the sight (sensorPosition
+            // "gunnerView", inherited) and looking where the gun points.
+            class SensorsManagerComponent {
+                class Components {
+                    class IRSensorComponent: SensorTemplateIR {
+                        class AirTarget {
+                            minRange = 500;
+                            maxRange = 3000;
+                            objectDistanceLimitCoef = -1;
+                            viewDistanceLimitCoef = 1;
+                        };
+                        class GroundTarget {
+                            minRange = 500;
+                            maxRange = 3000;
+                            objectDistanceLimitCoef = 1;
+                            viewDistanceLimitCoef = 1;
+                        };
+                        angleRangeHorizontal = 60;
+                        angleRangeVertical = 40;
+                        animDirection = "otochlaven";
+                    };
+                    class VisualSensorComponent: SensorTemplateVisual {
+                        class AirTarget {
+                            minRange = 500;
+                            maxRange = 2000;
+                            objectDistanceLimitCoef = -1;
+                            viewDistanceLimitCoef = 1;
+                        };
+                        class GroundTarget {
+                            minRange = 500;
+                            maxRange = 2000;
+                            objectDistanceLimitCoef = 1;
+                            viewDistanceLimitCoef = 1;
+                        };
+                        angleRangeHorizontal = 60;
+                        angleRangeVertical = 40;
+                        animDirection = "otochlaven";
+                    };
+                    class DataLinkSensorComponent: SensorTemplateDataLink {};
+                };
+            };
+            KAI_PANELS(Driver);
         };
 
         class Turrets: Turrets {
@@ -671,8 +739,7 @@ class CfgVehicles {
                     };
                 };
                 class Components: Components {
-                    class VehicleSystemsDisplayManagerComponentLeft: VehicleSystemsTemplateLeftGunner {};
-                    class VehicleSystemsDisplayManagerComponentRight: VehicleSystemsTemplateRightGunner {};
+                    KAI_PANELS(Gunner);
                 };
                 class Turrets: Turrets {
                     class CommanderOptics: CommanderOptics {
@@ -690,8 +757,7 @@ class CfgVehicles {
                             };
                         };
                         class Components: Components {
-                            class VehicleSystemsDisplayManagerComponentLeft: VehicleSystemsTemplateLeftCommander {};
-                            class VehicleSystemsDisplayManagerComponentRight: VehicleSystemsTemplateRightCommander {};
+                            KAI_PANELS(Commander);
                         };
                     };
                 };

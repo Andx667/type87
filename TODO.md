@@ -15,7 +15,7 @@
   | Lead | none | fire control computes lead |
   | Stabilisation | none (production vehicles have none) | 2-axis |
   | Commander | day sight (5x/12x, gunner's reticle) + periscopes, laser rangefinder (gameplay), no night vision | own thermal sight with rangefinder |
-  | Driver | 3 periscopes + passive night device (NVG) | same + thermal; rear view camera if feasible |
+  | Driver | 3 periscopes + passive night device (NVG) | same + thermal (no rear view camera, see step 5) |
   | Observers | periscopes, day only | periscopes with NVG |
   | Missile warning | off (`incomingMissileDetectionSystem = 0`) | on (vanilla) |
   | Sensors, datalink | none | visual and IR sensors, sends and receives targets, reports own position |
@@ -30,8 +30,8 @@
   - [x] 2a. Driver compass: it comes from the vehicle's `driverWeaponsInfoType` (as PzGrenBtl 402 sets for drivers), not `unitInfoType` or a vehicle-level `turretInfoType` (tried first: no compass). The real version sets none; the Kai uses the Slammer driver's readout
   - [x] 3a. Minimal sight readouts for the real version (`t87_type87_RscOptics_gunner`/`_commander`: turret indicator, gunner also the sight range, commander the laser range)
   - [x] 3. Real gunner reticle: 3x and 8x (no source for the magnification), aim chevron with lead ticks; mil scale to check in game
-  - [ ] 4. Kai systems: sensors and datalink
-  - [ ] 5. Driver rear view camera for the Kai: check whether vanilla panels can show it, otherwise record why not
+  - [x] 4. Kai systems: sensors and datalink. Vanilla APCs (Gorgon, Marshall) have neither; the Kai gets the vanilla IR (3 km) and visual (2 km) sensor templates, 60° × 40°, following the gun (`animDirection = "otochlaven"`), the datalink component and `receiveRemoteTargets`/`reportRemoteTargets`/`reportOwnPosition`
+  - [x] 5. Driver rear view camera for the Kai: not feasible. Vanilla screen panels (`TransportFeedDisplayComponent`) only show the driver's, primary gunner's or commander's view or a missile camera, not a camera of their own; a render-to-texture screen (`RenderTargets`) needs a screen in a driver view LOD, which the model doesn't have (the driver only looks through optics). The rear observer already looks back
   - [ ] 6. Docs (player guide with both versions, research.md), changelog
   - [ ] 7. Test both in game
 - [ ] Hideable external gear: in the garage and Eden's "Edit vehicle appearance", and taken off with ACE's animation interaction

@@ -44,6 +44,8 @@ The **Type 87 RCV** has the real vehicle's 1987 equipment. The **Type 87 RCV Kai
 | Observers | periscopes, day only | periscopes with night vision |
 | Missile warning | none | yes |
 | GPS and screen panels (minimap, sensors, crew feeds) | none | yes |
+| Sensors | none | thermal (3 km) and day (2 km) channel of the gunner's sight, 60° wide, looking where the gun points |
+| Datalink | none | shares the targets it sees, receives other datalink units' targets, reports its position |
 
 Both show the crew readout with speed and damage. In the Type 87 RCV's sights only the turret position, the gunner's set sight range and the commander's laser range (Lase range key) are shown; the commander reads the range and the gunner sets it with Page Up/Down; the Kai's show the Gorgon's digital readouts (heading, laser range, target speed). Switch between the real gunner's 3x and 8x with the optics mode key; the reticle's lead marks are only right at the power they are drawn for, and each power has its own.
 
