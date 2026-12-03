@@ -10,6 +10,9 @@ Output per set (PNG, converted to PAA by ImageToPAA afterwards):
   _nohq  normal map; Arma uses DirectX (Y-) normals, glTF uses OpenGL (Y+), so green is inverted
   _smdi  R white, G specular, B glossiness (= 1 - roughness)
   _as    ambient occlusion in all channels
+
+The Sketchfab maps are 4096 px. Written at SIZES instead (vanilla vehicles use about the same):
+at 4096 the vehicle's textures were about 108 MB, loaded the first time it is placed.
 """
 import os
 import sys
@@ -17,6 +20,7 @@ import sys
 import numpy as np
 from PIL import Image
 
+SIZES = {"co": 2048, "nohq": 2048, "smdi": 2048, "as": 1024}
 SETS = {
     "Material_Main": "t87_hull1",
     "Material.004": "t87_hull2",
@@ -29,7 +33,10 @@ def load(path):
 
 
 def save(arr, path):
-    Image.fromarray((np.clip(arr, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8), "RGB").save(path)
+    im = Image.fromarray((np.clip(arr, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8), "RGB")
+    kind = path.rsplit("_", 1)[1].split(".")[0]
+    im = im.resize((SIZES[kind], SIZES[kind]), Image.LANCZOS)
+    im.save(path)
 
 
 def convert(src, dst, gltf_name, arma_name):
