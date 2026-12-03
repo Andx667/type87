@@ -627,6 +627,24 @@ class CfgVehicles {
             class t87_hide_shovel: t87_hide_jerrycan_1 {
                 displayName = CSTRING(HideShovel);
             };
+            class t87_hide_axe: t87_hide_jerrycan_1 {
+                displayName = CSTRING(HideAxe);
+            };
+            class t87_hide_pick: t87_hide_jerrycan_1 {
+                displayName = CSTRING(HidePick);
+            };
+            class t87_hide_bars: t87_hide_jerrycan_1 {
+                displayName = CSTRING(HideBars);
+            };
+            class t87_hide_antennas: t87_hide_jerrycan_1 {
+                displayName = CSTRING(HideAntennas);
+            };
+            class t87_hide_mirrors: t87_hide_jerrycan_1 {
+                displayName = CSTRING(HideMirrors);
+            };
+            class t87_hide_guards: t87_hide_jerrycan_1 {
+                displayName = CSTRING(HideGuards);
+            };
         };
 
         // Carried in the real vehicle: an 84 mm Carl Gustaf recoilless rifle; the MAAWS stands in for it.

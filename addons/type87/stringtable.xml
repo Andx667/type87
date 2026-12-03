@@ -36,6 +36,26 @@
             <German>25 mm HEI-T</German>
             <Japanese>25mm HEI-T</Japanese>
         </Key>
+        <Key ID="STR_t87_type87_HideAntennas">
+            <English>Hide antennas</English>
+            <German>Antennen ausblenden</German>
+            <Japanese>アンテナを外す</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_HideAxe">
+            <English>Hide axe</English>
+            <German>Axt ausblenden</German>
+            <Japanese>斧を外す</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_HideBars">
+            <English>Hide long bars</English>
+            <German>Lange Stangen ausblenden</German>
+            <Japanese>長い棒を外す</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_HideGuards">
+            <English>Hide headlight guards</English>
+            <German>Scheinwerferschutz ausblenden</German>
+            <Japanese>前照灯ガードを外す</Japanese>
+        </Key>
         <Key ID="STR_t87_type87_HideJerrycan1">
             <English>Hide upper jerry can</English>
             <German>Oberen Kanister ausblenden</German>
@@ -45,6 +65,16 @@
             <English>Hide lower jerry can</English>
             <German>Unteren Kanister ausblenden</German>
             <Japanese>下の燃料携行缶を外す</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_HideMirrors">
+            <English>Hide mirrors</English>
+            <German>Spiegel ausblenden</German>
+            <Japanese>ミラーを外す</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_HidePick">
+            <English>Hide pick</English>
+            <German>Spitzhacke ausblenden</German>
+            <Japanese>つるはしを外す</Japanese>
         </Key>
         <Key ID="STR_t87_type87_HideShovel">
             <English>Hide shovel</English>

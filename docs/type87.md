@@ -55,9 +55,21 @@ The Kai's driver has a rear view camera, shown as a small picture at the bottom 
 
 ## External gear
 
-The two jerry cans on the rear plate and the shovel on the left side can be hidden one by one: in the Virtual Garage and in Eden under **Edit vehicle appearance** ("Hide upper jerry can", "Hide lower jerry can", "Hide shovel"), or in a script with `_vehicle animateSource ["t87_hide_jerrycan_1", 1, true]` (`"t87_hide_jerrycan_2"` for the lower can, `"t87_hide_shovel"`; 0 shows them again).
+Gear on the outside of the vehicle can be hidden piece by piece: in the Virtual Garage and in Eden under **Edit vehicle appearance**, or in a script with `_vehicle animateSource [<source>, 1, true]` (0 shows it again).
 
-With ACE, players can take them off with the ACE interaction menu at the item (**Take jerry can**, **Take shovel**): the shovel goes into the inventory as an entrenching tool, each jerry can is put on the ground next to the player (with ACE refuel they hold fuel and can be carried and used to refuel). There is no action to put them back.
+| Garage entry | Source | What it hides |
+|---|---|---|
+| Hide upper jerry can | `t87_hide_jerrycan_1` | the upper jerry can on the rear plate |
+| Hide lower jerry can | `t87_hide_jerrycan_2` | the lower jerry can on the rear plate |
+| Hide shovel | `t87_hide_shovel` | the shovel on the left side, above the rear wheels |
+| Hide axe | `t87_hide_axe` | the axe below the shovel |
+| Hide pick | `t87_hide_pick` | the pick head at the left rear corner |
+| Hide long bars | `t87_hide_bars` | the two long bars on the left side, in front of the door |
+| Hide antennas | `t87_hide_antennas` | the two whip antennas behind the turret (their mounts stay) |
+| Hide mirrors | `t87_hide_mirrors` | both mirrors with their arms |
+| Hide headlight guards | `t87_hide_guards` | the wire guards in front of the headlights |
+
+With ACE, players can take the jerry cans and the shovel off with the ACE interaction menu at the item (**Take jerry can**, **Take shovel**): the shovel goes into the inventory as an entrenching tool, each jerry can is put on the ground next to the player (with ACE refuel they hold fuel and can be carried and used to refuel). There is no action to put them back.
 
 ## Mobility
 
