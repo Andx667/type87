@@ -96,5 +96,30 @@
             <German>Beobachter hinten</German>
             <Japanese>後部監視員</Japanese>
         </Key>
+        <Key ID="STR_t87_type87_TextureDesert">
+            <English>Desert</English>
+            <German>Wüste</German>
+            <Japanese>砂漠</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_TextureGreen">
+            <English>Green</English>
+            <German>Grün</German>
+            <Japanese>緑</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_TextureJGSDF">
+            <English>JGSDF</English>
+            <German>JGSDF</German>
+            <Japanese>陸上自衛隊</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_TextureJGSDFPlain">
+            <English>JGSDF, no markings</English>
+            <German>JGSDF, ohne Markierungen</German>
+            <Japanese>陸上自衛隊（標識なし）</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_TextureWoodland">
+            <English>US woodland</English>
+            <German>US-Woodland</German>
+            <Japanese>米軍ウッドランド</Japanese>
+        </Key>
     </Package>
 </Project>

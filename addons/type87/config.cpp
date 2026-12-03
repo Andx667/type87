@@ -192,6 +192,60 @@ class CfgVehicles {
         mapSize = 6.5;
         accuracy = 0.25;
 
+        // Paint schemes (tools/camo/): one selection per texture set (hull, turret and small
+        // parts, wheels), switched in the garage and Eden's "Edit vehicle appearance".
+        hiddenSelections[] = {"camo1", "camo2", "camo3"};
+        hiddenSelectionsTextures[] = {
+            QPATHTOF(data\t87_hull1_co.paa),
+            QPATHTOF(data\t87_hull2_co.paa),
+            QPATHTOF(data\t87_wheels_co.paa)
+        };
+        class TextureSources {
+            class t87_jgsdf {
+                displayName = CSTRING(TextureJGSDF);
+                author = AUTHOR;
+                textures[] = {
+                    QPATHTOF(data\t87_hull1_co.paa),
+                    QPATHTOF(data\t87_hull2_co.paa),
+                    QPATHTOF(data\t87_wheels_co.paa)
+                };
+                factions[] = {};
+            };
+            class t87_jgsdf_plain: t87_jgsdf {
+                displayName = CSTRING(TextureJGSDFPlain);
+                textures[] = {
+                    QPATHTOF(data\t87_hull1_plain_co.paa),
+                    QPATHTOF(data\t87_hull2_plain_co.paa),
+                    QPATHTOF(data\t87_wheels_co.paa)
+                };
+            };
+            class t87_woodland: t87_jgsdf {
+                displayName = CSTRING(TextureWoodland);
+                textures[] = {
+                    QPATHTOF(data\t87_hull1_woodland_co.paa),
+                    QPATHTOF(data\t87_hull2_woodland_co.paa),
+                    QPATHTOF(data\t87_wheels_woodland_co.paa)
+                };
+            };
+            class t87_green: t87_jgsdf {
+                displayName = CSTRING(TextureGreen);
+                textures[] = {
+                    QPATHTOF(data\t87_hull1_green_co.paa),
+                    QPATHTOF(data\t87_hull2_green_co.paa),
+                    QPATHTOF(data\t87_wheels_green_co.paa)
+                };
+            };
+            class t87_desert: t87_jgsdf {
+                displayName = CSTRING(TextureDesert);
+                textures[] = {
+                    QPATHTOF(data\t87_hull1_desert_co.paa),
+                    QPATHTOF(data\t87_hull2_desert_co.paa),
+                    QPATHTOF(data\t87_wheels_desert_co.paa)
+                };
+            };
+        };
+        textureList[] = {"t87_jgsdf", 1};
+
         crew = "B_crew_F";
         typicalCargo[] = {};
         // Both observers are turrets (FrontObserverTurret, ObserverTurret) so they get a periscope view.
@@ -711,7 +765,6 @@ class CfgVehicles {
             tex[] = {};
             mat[] = {};
         };
-        textureList[] = {};
     };
 
     class t87_type87_b: t87_type87_base {

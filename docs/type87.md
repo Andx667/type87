@@ -53,6 +53,20 @@ In the Kai, the gunner's and commander's right screen panel opens on the sensor 
 
 The Kai's driver has a rear view camera, shown as a small picture at the bottom of the screen. Open and close it from the scroll menu (**Open rear camera** / **Close rear camera**). It also opens by itself when you reverse and closes again when you drive forward; if you opened it yourself, it stays open until you close it. It needs picture-in-picture turned on in the video options, otherwise the picture stays black.
 
+## Paint schemes
+
+Both versions come in five paint schemes. Pick one in the Virtual Garage or in Eden under **Edit vehicle appearance**, or in a script with `[_vehicle, ["<scheme>", 1]] call BIS_fnc_initVehicle` (run it where the vehicle is local; Eden and Zeus do that for you).
+
+| Scheme | Name | |
+|---|---|---|
+| JGSDF | `t87_jgsdf` | the JGSDF two-tone camouflage with the flags and Japanese lettering (default) |
+| JGSDF, no markings | `t87_jgsdf_plain` | the same without the flags and lettering |
+| US woodland | `t87_woodland` | four-colour woodland after the US MERDC scheme: green, field drab, sand and black |
+| Green | `t87_green` | plain green |
+| Desert | `t87_desert` | plain sand |
+
+All schemes keep the dirt and wear of the original paint.
+
 ## External gear
 
 Gear on the outside of the vehicle can be hidden piece by piece: in the Virtual Garage and in Eden under **Edit vehicle appearance**, or in a script with `_vehicle animateSource [<source>, 1, true]` (0 shows it again).

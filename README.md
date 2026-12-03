@@ -44,6 +44,7 @@ Repository layout:
 - `addons/type87/`: vehicle config, `model.cfg`, P3D and textures (`data/`)
 - `type87_work.blend`: Blender source. Collection `Type87` holds the separated parts, collection `P3D` the LODs exported with Arma 3 Object Builder
 - `source/textures/`: the download's textures, unchanged; `tools/convert_textures.py` turns them into Arma's `_co`, `_nohq`, `_smdi` and `_as`
+- `source/camo/`: pattern noise baked into the hull textures' UV layout by `tools/camo/bake_noise.py`; `tools/camo/build_camo.py` removes the markings and builds the paint schemes from it
 - `tools/promo/build_promo.py`: renders the promo images, the launcher picture, the logo and the editor preview from the Blender source
 
 Binaries are stored with Git LFS (`git lfs install` before cloning). Build with `hemtt build`, test with `hemtt launch`, which opens the VR test mission `.hemtt/missions/t87_test.VR` in the editor (press Play): both versions to crew, range and mil-scale targets, sensor and datalink targets, and a row of vehicles at doubling distances for the LODs; the layout is described at the top of its `init.sqf`. `hemtt launch ace` does the same with ACE3 loaded.

@@ -33,8 +33,8 @@
   - [x] 4. Kai systems: sensors and datalink. Vanilla APCs (Gorgon, Marshall) have neither; the Kai gets the vanilla IR (3 km) and visual (2 km) sensor templates, 60° × 40°, following the gun (`animDirection = "otochlaven"`), the datalink component and `receiveRemoteTargets`/`reportRemoteTargets`/`reportOwnPosition`
   - [x] 5. Driver rear view camera for the Kai. Vanilla screen panels (`TransportFeedDisplayComponent`) only show a crew member's view or a missile camera, and `RenderTargets` needs a screen in a driver view LOD, which the model doesn't have; so it is scripted: a local camera on the memory point `rearcamera` renders into a framed picture on screen (`fnc_rearCamera`), with scroll-menu entries, and it opens by itself when reversing (`fnc_rearCameraUpdate`)
   - [x] 6. Docs (player guide with both versions, research.md), changelog
-  - [ ] 7. Test both in game
-- [ ] Hideable external gear: in the garage and Eden's "Edit vehicle appearance", and taken off with ACE's animation interaction
+  - [x] 7. Test both in game
+- [x] Hideable external gear: in the garage and Eden's "Edit vehicle appearance", and taken off with ACE's animation interaction
   - Gear on the model (Blender coordinates, front = +Y): two jerry cans on the rear plate, centre (x ≈ 0, y ≈ -2.75, z ≈ 1.2 and 1.7); tools on the left hull side above the wheels: two long bars (crowbar / pick handle, y ≈ 0 to 1.2) and a pick or sledgehammer hanging vertically at the rear (y ≈ -2.4); a coiled orange tow cable on the left side (y ≈ -1.8 to -2.1). The rear ladder (right, x ≈ 0.5) stays, it's part of the hull. Check the right side and the front for more before starting
   - Model: split each group out of the hull by loose parts into its own named selection (`gear_jerrycans`, `gear_tools`, `gear_cable`) in LODs 1, 2, 4 and 8 (also Fire Geometry if it's in there), plus a memory point per group (`gear_*_pos`) for the ACE action
   - `model.cfg`: one `type = "hide"` animation per group, source `hide_<group>`, `hideValue = 1`
@@ -43,7 +43,7 @@
   - Reference: [ACE interaction menu framework, animation interactions](https://ace3.acemod.org/wiki/framework/interactionmenu-framework)
   - [x] Jerry cans and the shovel (left side, above the rear wheels): selections `gear_jerrycan_1`/`gear_jerrycan_2`/`gear_shovel` by `tools/gear/build_gear.py`, sources `t87_hide_jerrycan_1`/`t87_hide_jerrycan_2`/`t87_hide_shovel`, ACE actions in `compat_ace` (one `Land_CanisterFuel_F` per can on the ground, `ACE_EntrenchingTool`)
   - [x] Garage only (no ACE action): the axe below the shovel, the pick head at the rear corner (the "pick or sledgehammer" above), the two long bars, the antenna whips, the mirrors and the headlight wire guards. There is no tow cable on the model: the orange coil is the shovel's handle. The right side has only handles and fittings, the rear deck no stowed gear
-- [ ] Non-Japanese generic camouflage pattern
+- [x] Non-Japanese generic camouflage pattern: paint schemes JGSDF without markings, US woodland, green and desert (`TextureSources`, built by `tools/camo/`)
 - [ ] ACE integration where possible
 - [ ] ACRE integration where possible
 - [ ] [MTS Enhanced](https://github.com/Metis-Team/mts_enhanced) map on the hull, as the optional subaddon `addons/compat_mts/`

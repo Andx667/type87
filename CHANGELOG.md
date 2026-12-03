@@ -19,3 +19,4 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * Type 87 - Add the Type 87 RCV Kai, a fictional modernized version with thermal sights, fire control, stabilisation, missile warning, sensors, datalink, GPS, a driver's compass and a rear view camera by Andx
 * Type 87 - Add hideable jerry cans and shovel, with ACE actions to take them off by Andx
 * Type 87 - Add hideable axe, pick, long bars, antennas, mirrors and headlight guards by Andx
+* Type 87 - Add paint schemes: JGSDF without markings, US woodland, green and desert by Andx
