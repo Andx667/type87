@@ -49,6 +49,8 @@ The **Type 87 RCV** has the real vehicle's 1987 equipment. The **Type 87 RCV Kai
 
 Both show the crew readout with speed and damage. In the Type 87 RCV's sights only the turret position, the gunner's set sight range and the commander's laser range (Lase range key) are shown; the commander reads the range and the gunner sets it with Page Up/Down; the Kai's show the Gorgon's digital readouts (heading, laser range, target speed). Switch between the real gunner's 3x and 8x with the optics mode key; the reticle's lead marks are only right at the power they are drawn for, and each power has its own.
 
+In the Kai, the gunner's and commander's right screen panel opens on the sensor screen (zoom 4, 2, 1 and 8 km); every crew seat can switch either panel to it. There is no rear-view camera: Arma's screen panels can only show another crew member's view, so the rear observer covers the rear.
+
 ## Mobility
 
 | | |

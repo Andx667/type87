@@ -32,7 +32,7 @@
   - [x] 3. Real gunner reticle: 3x and 8x (no source for the magnification), aim chevron with lead ticks; mil scale to check in game
   - [x] 4. Kai systems: sensors and datalink. Vanilla APCs (Gorgon, Marshall) have neither; the Kai gets the vanilla IR (3 km) and visual (2 km) sensor templates, 60° × 40°, following the gun (`animDirection = "otochlaven"`), the datalink component and `receiveRemoteTargets`/`reportRemoteTargets`/`reportOwnPosition`
   - [x] 5. Driver rear view camera for the Kai: not feasible. Vanilla screen panels (`TransportFeedDisplayComponent`) only show the driver's, primary gunner's or commander's view or a missile camera, not a camera of their own; a render-to-texture screen (`RenderTargets`) needs a screen in a driver view LOD, which the model doesn't have (the driver only looks through optics). The rear observer already looks back
-  - [ ] 6. Docs (player guide with both versions, research.md), changelog
+  - [x] 6. Docs (player guide with both versions, research.md), changelog
   - [ ] 7. Test both in game
 - [ ] Hideable external gear: in the garage and Eden's "Edit vehicle appearance", and taken off with ACE's animation interaction
   - Gear on the model (Blender coordinates, front = +Y): two jerry cans on the rear plate, centre (x ≈ 0, y ≈ -2.75, z ≈ 1.2 and 1.7); tools on the left hull side above the wheels: two long bars (crowbar / pick handle, y ≈ 0 to 1.2) and a pick or sledgehammer hanging vertically at the rear (y ≈ -2.4); a coiled orange tow cable on the left side (y ≈ -1.8 to -2.1). The rear ladder (right, x ≈ 0.5) stays, it's part of the hull. Check the right side and the front for more before starting
