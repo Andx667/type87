@@ -57,7 +57,8 @@
 
 - [ ] Test in game: wheel spin, suspension and steering direction, ride height, handling, top speed
 - [ ] Test in game: turret and gun limits, muzzle and coax positions, commander sight, textures (normal maps, shine)
-- [ ] Armour: Hit-points LOD, armour materials and component selections in the Fire Geometry, `HitPoints` config
+- [x] Armour: Hit-points LOD, armour materials and component selections in the Fire Geometry, `HitPoints` config
+- [ ] Test in game: armour against 7.62 mm and 12.7 mm (front, side, rear), engine and fuel hits from the rear, wheel and turret damage, crew survival against RPGs
 - [ ] Get-in points at the real doors (left between axles 2 and 3, right between axles 1 and 2); currently Gorgon-like sides and rear
 - [ ] Rear observer: view like the driver's, but facing rearwards; later access to the radios (ACRE)
 - [ ] Crew: seat proxies, driver/gunner/commander view LODs, turning out, passenger seats

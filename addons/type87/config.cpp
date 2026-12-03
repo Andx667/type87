@@ -166,7 +166,20 @@ class RscTitles {
 };
 
 class CfgVehicles {
-    class Car_F;
+    class Car;
+    class Car_F: Car {
+        class HitPoints {
+            class HitHull;
+            class HitEngine;
+            class HitFuel;
+            class HitLFWheel;
+            class HitLF2Wheel;
+            class HitLMWheel;
+            class HitRFWheel;
+            class HitRF2Wheel;
+            class HitRMWheel;
+        };
+    };
     class Wheeled_APC_F: Car_F {
         class NewTurret;
         class ViewOptics;
@@ -413,9 +426,98 @@ class CfgVehicles {
             };
         };
 
-        // Overall values only; per-component armour comes with the Hit-points LOD.
+        // Damage model after the vanilla Gorgon (APC_Wheeled_03): the Fire Geometry is a shell of
+        // armour plates with the engine and fuel tank inside, each a hit-point component. Lighter
+        // than the Gorgon (480), close to the Marid (270).
         armor = 300;
-        armorStructural = 4;
+        armorStructural = 5;
+        armorLights = 0.1;
+        crewExplosionProtection = 0.999;
+        damageResistance = 0.00719;
+        class HitPoints: HitPoints {
+            class HitHull: HitHull {
+                armor = 2;
+                material = -1;
+                armorComponent = "hit_hull";
+                name = "hit_hull_point";
+                visual = "-";
+                passThrough = 1;
+                minimalHit = 0.1;
+                explosionShielding = 0.2;
+                radius = 0.2;
+            };
+            class HitEngine: HitEngine {
+                armor = 1.25;
+                material = -1;
+                armorComponent = "hit_engine";
+                name = "hit_engine_point";
+                visual = "-";
+                passThrough = 0.1;
+                minimalHit = 0.1;
+                explosionShielding = 0.5;
+                radius = 0.2;
+            };
+            class HitFuel: HitFuel {
+                armor = 0.75;
+                material = -1;
+                armorComponent = "hit_fuel";
+                name = "hit_fuel_point";
+                visual = "-";
+                passThrough = 0.5;
+                minimalHit = 0.1;
+                explosionShielding = 0.6;
+                radius = 0.2;
+            };
+            // Six wheels mapped as on the Marid: LF, LF2, LM = wheel_1_1 .. 1_3 (name inherited)
+            class HitLFWheel: HitLFWheel {
+                armorComponent = "hit_wheel_1_1";
+                radius = 0.33;
+                armor = -250;
+                minimalHit = -0.016;
+                explosionShielding = 4;
+                passThrough = 0;
+            };
+            class HitLF2Wheel: HitLF2Wheel {
+                armorComponent = "hit_wheel_1_2";
+                radius = 0.33;
+                armor = -250;
+                minimalHit = -0.016;
+                explosionShielding = 4;
+                passThrough = 0;
+            };
+            class HitLMWheel: HitLMWheel {
+                armorComponent = "hit_wheel_1_3";
+                radius = 0.33;
+                armor = -250;
+                minimalHit = -0.016;
+                explosionShielding = 4;
+                passThrough = 0;
+            };
+            class HitRFWheel: HitRFWheel {
+                armorComponent = "hit_wheel_2_1";
+                radius = 0.33;
+                armor = -250;
+                minimalHit = -0.016;
+                explosionShielding = 4;
+                passThrough = 0;
+            };
+            class HitRF2Wheel: HitRF2Wheel {
+                armorComponent = "hit_wheel_2_2";
+                radius = 0.33;
+                armor = -250;
+                minimalHit = -0.016;
+                explosionShielding = 4;
+                passThrough = 0;
+            };
+            class HitRMWheel: HitRMWheel {
+                armorComponent = "hit_wheel_2_3";
+                radius = 0.33;
+                armor = -250;
+                minimalHit = -0.016;
+                explosionShielding = 4;
+                passThrough = 0;
+            };
+        };
 
         // Two salvos (vanilla SmokeLauncherMag) of six grenades: the real early turret has 3 tubes per side.
         smokeLauncherGrenadeCount = 6;
@@ -428,6 +530,33 @@ class CfgVehicles {
                 body = "mainTurret";
                 gun = "mainGun";
                 animationSourceHatch = "hatchGunner";
+                // As the Gorgon's turret (replaces NewTurret's hit points)
+                class HitPoints {
+                    class HitTurret {
+                        armor = 1.5;
+                        material = -1;
+                        armorComponent = "hit_main_turret";
+                        name = "hit_main_turret_point";
+                        visual = "otocvez";
+                        passThrough = 0;
+                        minimalHit = 0.1;
+                        explosionShielding = 0.2;
+                        radius = 0.2;
+                        isTurret = 1;
+                    };
+                    class HitGun {
+                        armor = 1.5;
+                        material = -1;
+                        armorComponent = "hit_main_gun";
+                        name = "hit_main_gun_point";
+                        visual = "otochlaven";
+                        passThrough = 0;
+                        minimalHit = 0.1;
+                        explosionShielding = 0.4;
+                        radius = 0.2;
+                        isGun = 1;
+                    };
+                };
                 weapons[] = {"t87_autocannon_25mm", "LMG_coax_ext"};
                 magazines[] = {
                     "t87_150Rnd_25mm_HEI_shells_Tracer_Red",

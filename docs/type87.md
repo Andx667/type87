@@ -98,8 +98,29 @@ With ACE, players can take the jerry cans and the shovel off with the ACE intera
 
 The values come from the real vehicle, see [The real vehicle](research.md).
 
+## Armour and damage
+
+The Type 87 is damaged like the vanilla Gorgon: rounds have to get through its armour plates, and what's behind them takes the damage.
+
+| Part | Protection |
+| --- | --- |
+| Hull front, turret front | 30 mm steel: stops 7.62 mm, not 12.7 mm |
+| Hull sides and rear, turret sides | 20 mm steel: stops 7.62 mm except at close range |
+| Roof and floor | 10 mm steel |
+
+Hits are less effective at a slant, as the plates get thicker along the path of the round. Damage boxes on the crew readout:
+
+| Part | Effect when destroyed |
+| --- | --- |
+| Hull | the vehicle is destroyed |
+| Engine (rear right) | the vehicle can't drive |
+| Fuel tank (rear left) | fuel runs out, may burn |
+| Wheels | the vehicle drives badly or not at all |
+| Turret, gun | the turret can't turn, the gun can't fire |
+
+The real armour thickness is not published; the values above are chosen for gameplay, see [The real vehicle](research.md). The vehicle is a little less tough overall than the Gorgon and about as tough as the Marid.
+
 ## Not done yet
 
-- Armour: the vehicle has one overall armour value; hit points for engine, wheels, turret and crew come later.
 - No interior: turned in, the crew look through their sights only.
 - The editor picture and map icon are still the Gorgon's.

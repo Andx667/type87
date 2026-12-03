@@ -153,10 +153,11 @@ No source mentions a thermal sight or a laser rangefinder.
 - Commander: laser rangefinder kept for gameplay (no source has one), so the crew can range for the hand-set gunner sight; the gunner's reticle at 5x and 12x, a little more than the gunner for spotting (no source).
 - Damage boxes (HULL, ENG, FUEL…) stay on the real version's crew readout for playability, although a 1987 crew wouldn't have them.
 - Factions: JGSDF only for now; NATO with other camouflage later.
+- Armour: thickness not found (one source says 8 mm, which is too thin for the welded steel hull against small arms and splinters it is described with). Chosen for gameplay: front 30 mm (stops 7.62 mm, not 12.7 mm), sides and rear 20 mm, roof and floor 10 mm, all as the material `armour`; damage model and hit points after the vanilla Gorgon, overall `armor` 300 (Gorgon 480, Marid 270). Engine rear right (sources); fuel tank position not found, assumed rear left.
 
 ## Open questions
 
-- Armour thickness and protection level in numbers (needed for the armour step).
+- Armour thickness and protection level in numbers; fuel tank position.
 - Engine torque, fuel capacity, tyre size, wheelbase, turning radius.
 - Sight magnifications.
 
