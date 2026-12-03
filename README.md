@@ -46,7 +46,7 @@ Repository layout:
 - `source/textures/`: the download's textures, unchanged; `tools/convert_textures.py` turns them into Arma's `_co`, `_nohq`, `_smdi` and `_as`
 - `tools/promo/build_promo.py`: renders the promo images, the launcher picture, the logo and the editor preview from the Blender source
 
-Binaries are stored with Git LFS (`git lfs install` before cloning). Build with `hemtt build`, test with `hemtt launch`. `hemtt launch test` opens the VR test mission `.hemtt/missions/t87_test.VR` in the editor (press Play): both versions to crew, range and mil-scale targets, sensor and datalink targets, and a row of vehicles at doubling distances for the LODs; the layout is described at the top of its `init.sqf`.
+Binaries are stored with Git LFS (`git lfs install` before cloning). Build with `hemtt build`, test with `hemtt launch`, which opens the VR test mission `.hemtt/missions/t87_test.VR` in the editor (press Play): both versions to crew, range and mil-scale targets, sensor and datalink targets, and a row of vehicles at doubling distances for the LODs; the layout is described at the top of its `init.sqf`. `hemtt launch ace` does the same with ACE3 loaded.
 
 ## Credits
 

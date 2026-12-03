@@ -10,7 +10,11 @@ parameters = [
     "-showScriptErrors",
 ]
 
-# `hemtt launch test`: opens the VR test mission (.hemtt/missions/t87_test.VR) in the editor
-[test]
-extends = "default"
 mission = "t87_test.VR"
+
+# `hemtt launch ace`: the test mission with ACE3, for compat_ace
+[ace]
+extends = "default"
+workshop = [
+    "463939057", # ACE3
+]
