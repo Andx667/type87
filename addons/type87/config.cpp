@@ -13,6 +13,8 @@ class CfgPatches {
     };
 };
 
+#include "CfgEventHandlers.hpp"
+
 class CfgFactionClasses {
     class t87_jgsdf {
         displayName = CSTRING(Faction);
@@ -129,6 +131,37 @@ class RscInGameUI {
     };
     class GVAR(RscOptics_gunner): GVAR(RscOptics_commander) {
         controls[] = {"CA_Zeroing", "TurretIndicator"};
+    };
+};
+
+// Kai: the driver's rear view camera (fnc_rearCamera): the camera picture (render-to-texture,
+// set by the function) in a frame, bottom centre. Units are square on screen; the frame texture
+// (tools/rearcamera/frame_texture.py) is drawn for this 17.2 x 13.2 frame with a 0.6 bezel.
+class RscTitles {
+    class GVAR(RscRearCamera) {
+        idd = -1;
+        duration = 1e+011;
+        fadeIn = 0;
+        fadeOut = 0;
+        onLoad = QUOTE(uiNamespace setVariable [ARR_2(QQGVAR(rearCameraDisplay),_this select 0)]);
+        class controls {
+            class Picture: RscPicture {
+                idc = 1;
+                text = "";
+                x = "(SafezoneX + SafezoneW / 2) - 8 * (0.01875 * SafezoneH)";
+                y = "SafezoneY + SafezoneH - 13.6 * (0.025 * SafezoneH)";
+                w = "16 * (0.01875 * SafezoneH)";
+                h = "12 * (0.025 * SafezoneH)";
+            };
+            class Frame: RscPicture {
+                idc = 2;
+                text = QPATHTOF(data\ui\t87_rearcamera_frame_ca.paa);
+                x = "(SafezoneX + SafezoneW / 2) - 8.6 * (0.01875 * SafezoneH)";
+                y = "SafezoneY + SafezoneH - 14.2 * (0.025 * SafezoneH)";
+                w = "17.2 * (0.01875 * SafezoneH)";
+                h = "13.2 * (0.025 * SafezoneH)";
+            };
+        };
     };
 };
 
@@ -674,6 +707,27 @@ class CfgVehicles {
         receiveRemoteTargets = 1;
         reportRemoteTargets = 1;
         reportOwnPosition = 1;
+        // Rear view camera for the driver (fnc_rearCamera, memory points rearcamera/rearcamera_dir):
+        // scroll-menu entries, and it opens by itself when reversing (fnc_rearCameraUpdate).
+        GVAR(rearCamera) = 1;
+        class UserActions {
+            class GVAR(rearCameraOpen) {
+                displayName = CSTRING(RearCameraOpen);
+                position = "driverview";
+                radius = 5;
+                onlyForPlayer = 1;
+                showWindow = 0;
+                hideOnUse = 1;
+                priority = 0.5;
+                condition = QUOTE(player == driver this && {isNull GVAR(rearCameraCam)});
+                statement = QUOTE([ARR_2(this,true)] call FUNC(rearCamera));
+            };
+            class GVAR(rearCameraClose): GVAR(rearCameraOpen) {
+                displayName = CSTRING(RearCameraClose);
+                condition = QUOTE(player == driver this && {!isNull GVAR(rearCameraCam)});
+                statement = QUOTE([ARR_2(this,false)] call FUNC(rearCamera));
+            };
+        };
         class Components: Components {
             // The gunner's sight as sensors: thermal and day channel, at the sight (sensorPosition
             // "gunnerView", inherited) and looking where the gun points.

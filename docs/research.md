@@ -148,7 +148,7 @@ No source mentions a thermal sight or a laser rangefinder.
 - Kai: electronics only (sights, fire control, sensors, readouts), since the model is the same. No new weapons or ammunition.
 - Stabilisation: none on the real version (production vehicles have no stabiliser, NIC; War Thunder's wiki and forum say the same, not used as sources). The Kai is stabilised in both axes.
 - Rate of fire: the real 600 rds/min, on both versions.
-- No rear view camera on the Kai: vanilla screen panels can only show a crew member's view or a missile camera, and the driver has no interior with a screen to render one to. The rear observer covers the rear.
+- Rear view camera on the Kai: vanilla screen panels can only show a crew member's view or a missile camera, and the driver has no interior with a screen to render one to, so the camera is scripted and shown as a small picture on the driver's screen.
 - Gunner sight magnification: not found, so 3x and 8x (two power steps like many sights of the period); the reticle is a generic aim chevron with lead ticks, not the Type 87's own.
 - Commander: laser rangefinder kept for gameplay (no source has one), so the crew can range for the hand-set gunner sight; the gunner's reticle at 5x and 12x, a little more than the gunner for spotting (no source).
 - Damage boxes (HULL, ENG, FUEL…) stay on the real version's crew readout for playability, although a 1987 crew wouldn't have them.

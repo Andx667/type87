@@ -40,7 +40,7 @@ The **Type 87 RCV** has the real vehicle's 1987 equipment. The **Type 87 RCV Kai
 | Lead on moving targets | aim off by eye | computed by the fire control |
 | Gun stabilisation | none: the sight moves with the hull | stabilised |
 | Commander's sight | day only, 5x and 12x with the gunner's reticle (marks every 5 mils at 5x, every 2 mils at 12x), laser rangefinder, not stabilised | day, night vision, thermal, stabilised |
-| Driver | periscopes, night vision, no compass | periscopes, night vision, thermal, compass and heading |
+| Driver | periscopes, night vision, no compass | periscopes, night vision, thermal, compass and heading, rear view camera |
 | Observers | periscopes, day only | periscopes with night vision |
 | Missile warning | none | yes |
 | GPS and screen panels (minimap, sensors, crew feeds) | none | yes |
@@ -49,7 +49,9 @@ The **Type 87 RCV** has the real vehicle's 1987 equipment. The **Type 87 RCV Kai
 
 Both show the crew readout with speed and damage. In the Type 87 RCV's sights only the turret position, the gunner's set sight range and the commander's laser range (Lase range key) are shown; the commander reads the range and the gunner sets it with Page Up/Down; the Kai's show the Gorgon's digital readouts (heading, laser range, target speed). Switch between the real gunner's 3x and 8x with the optics mode key; the reticle's lead marks are only right at the power they are drawn for, and each power has its own.
 
-In the Kai, the gunner's and commander's right screen panel opens on the sensor screen (zoom 4, 2, 1 and 8 km); every crew seat can switch either panel to it. There is no rear-view camera: Arma's screen panels can only show another crew member's view, so the rear observer covers the rear.
+In the Kai, the gunner's and commander's right screen panel opens on the sensor screen (zoom 4, 2, 1 and 8 km); every crew seat can switch either panel to it.
+
+The Kai's driver has a rear view camera, shown as a small picture at the bottom of the screen. Open and close it from the scroll menu (**Open rear camera** / **Close rear camera**). It also opens by itself when you reverse and closes again when you drive forward; if you opened it yourself, it stays open until you close it. It needs picture-in-picture turned on in the video options, otherwise the picture stays black.
 
 ## Mobility
 

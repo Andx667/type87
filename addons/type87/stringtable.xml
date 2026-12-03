@@ -36,6 +36,16 @@
             <German>25 mm HEI-T</German>
             <Japanese>25mm HEI-T</Japanese>
         </Key>
+        <Key ID="STR_t87_type87_RearCameraClose">
+            <English>Close rear camera</English>
+            <German>Rückfahrkamera schließen</German>
+            <Japanese>後方カメラを閉じる</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_RearCameraOpen">
+            <English>Open rear camera</English>
+            <German>Rückfahrkamera öffnen</German>
+            <Japanese>後方カメラを開く</Japanese>
+        </Key>
         <Key ID="STR_t87_type87_RearObserver">
             <English>Rear observer</English>
             <German>Beobachter hinten</German>
