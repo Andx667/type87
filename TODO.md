@@ -59,5 +59,6 @@
 - [ ] Rear observer: view like the driver's, but facing rearwards; later access to the radios (ACRE)
 - [ ] Crew: seat proxies, driver/gunner/commander view LODs, turning out, passenger seats
 - [x] Own editor preview (rendered by `tools/promo/build_promo.py`)
+- [ ] LOD 4 (`4.000 Resolution`) is badly broken up by the reduction (hull and wheels); rebuild it from LOD 2
 - [ ] Own picture and map icon (currently the Gorgon's)
 - [ ] Once published on the Workshop: its ID in `meta.cpp` and a Workshop badge in the README
