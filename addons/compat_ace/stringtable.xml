@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="t87">
+    <Package name="compat_ace">
+        <Key ID="STR_t87_compat_ace_TakeJerrycan">
+            <English>Take jerry can</English>
+            <German>Kanister nehmen</German>
+            <Japanese>燃料携行缶を取る</Japanese>
+        </Key>
+        <Key ID="STR_t87_compat_ace_TakeShovel">
+            <English>Take shovel</English>
+            <German>Schaufel nehmen</German>
+            <Japanese>スコップを取る</Japanese>
+        </Key>
+        <Key ID="STR_t87_compat_ace_TakingJerrycan">
+            <English>Taking the jerry can...</English>
+            <German>Kanister wird abgenommen...</German>
+            <Japanese>燃料携行缶を取り外しています...</Japanese>
+        </Key>
+        <Key ID="STR_t87_compat_ace_TakingShovel">
+            <English>Taking the shovel...</English>
+            <German>Schaufel wird abgenommen...</German>
+            <Japanese>スコップを取り外しています...</Japanese>
+        </Key>
+    </Package>
+</Project>

@@ -613,6 +613,20 @@ class CfgVehicles {
                 source = "reload";
                 weapon = "t87_autocannon_25mm";
             };
+            // External gear (hide animations in model.cfg), in the garage and Eden's "Edit vehicle
+            // appearance"; ACE's actions to take it off are in compat_ace.
+            class t87_hide_jerrycan_1 {
+                displayName = CSTRING(HideJerrycan1);
+                source = "user";
+                animPeriod = 0.001;
+                initPhase = 0;
+            };
+            class t87_hide_jerrycan_2: t87_hide_jerrycan_1 {
+                displayName = CSTRING(HideJerrycan2);
+            };
+            class t87_hide_shovel: t87_hide_jerrycan_1 {
+                displayName = CSTRING(HideShovel);
+            };
         };
 
         // Carried in the real vehicle: an 84 mm Carl Gustaf recoilless rifle; the MAAWS stands in for it.

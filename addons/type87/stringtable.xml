@@ -36,6 +36,21 @@
             <German>25 mm HEI-T</German>
             <Japanese>25mm HEI-T</Japanese>
         </Key>
+        <Key ID="STR_t87_type87_HideJerrycan1">
+            <English>Hide upper jerry can</English>
+            <German>Oberen Kanister ausblenden</German>
+            <Japanese>上の燃料携行缶を外す</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_HideJerrycan2">
+            <English>Hide lower jerry can</English>
+            <German>Unteren Kanister ausblenden</German>
+            <Japanese>下の燃料携行缶を外す</Japanese>
+        </Key>
+        <Key ID="STR_t87_type87_HideShovel">
+            <English>Hide shovel</English>
+            <German>Schaufel ausblenden</German>
+            <Japanese>スコップを外す</Japanese>
+        </Key>
         <Key ID="STR_t87_type87_RearCameraClose">
             <English>Close rear camera</English>
             <German>Rückfahrkamera schließen</German>

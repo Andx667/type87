@@ -53,6 +53,12 @@ In the Kai, the gunner's and commander's right screen panel opens on the sensor 
 
 The Kai's driver has a rear view camera, shown as a small picture at the bottom of the screen. Open and close it from the scroll menu (**Open rear camera** / **Close rear camera**). It also opens by itself when you reverse and closes again when you drive forward; if you opened it yourself, it stays open until you close it. It needs picture-in-picture turned on in the video options, otherwise the picture stays black.
 
+## External gear
+
+The two jerry cans on the rear plate and the shovel on the left side can be hidden one by one: in the Virtual Garage and in Eden under **Edit vehicle appearance** ("Hide upper jerry can", "Hide lower jerry can", "Hide shovel"), or in a script with `_vehicle animateSource ["t87_hide_jerrycan_1", 1, true]` (`"t87_hide_jerrycan_2"` for the lower can, `"t87_hide_shovel"`; 0 shows them again).
+
+With ACE, players can take them off with the ACE interaction menu at the item (**Take jerry can**, **Take shovel**): the shovel goes into the inventory as an entrenching tool, each jerry can is put on the ground next to the player (with ACE refuel they hold fuel and can be carried and used to refuel). There is no action to put them back.
+
 ## Mobility
 
 | | |
