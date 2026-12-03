@@ -3,10 +3,35 @@
 ## Planned
 
 - [ ] Research real-life values (dimensions, mass, engine, gearbox, speed, armour, optics, ammunition); first pass in [docs/research.md](docs/research.md), open questions listed there
-- [ ] Two variants: a "real" version and a fictional "modernized" version
-  - [ ] Real version: period-correct sights, vision modes and fire control
-  - [ ] Modernized version: current sights (thermal, FCS) like the vanilla Gorgon
-  - [ ] Modernized version: rear view camera for the driver
+- [ ] Two versions on the same model: the real Type 87 (`t87_type87_b`, 1987 technology) and the fictional "Type 87 RCV Kai" (`t87_type87_kai_b`, Arma's 2035 electronics). Electronics only: same model, weapons, ammunition and smoke (2x3). JGSDF only for now; NATO with other camouflage later
+  - Classes: `t87_type87_base` (hidden) holds everything shared, set up as the real version; `t87_type87_b` = real; `t87_type87_kai_base` (hidden) / `t87_type87_kai_b` override the modern systems only. Rangefinder and lead belong to the weapon in Arma, so two cannon classes: `t87_autocannon_25mm` (real, no fire control) and a Kai copy with fire control
+  - Both: real rate of fire (600 rds/min; currently the vanilla 30 mm's 200)
+
+  | System | Real (1987) | Kai (2035) |
+  | --- | --- | --- |
+  | Gunner sight | day + image intensifier (NVG), no thermal | day, NVG, thermal (current Gorgon sight) |
+  | Sight picture | plain stadia reticle (`tools/optics/`), no digital readout | Gorgon reticle and readout |
+  | Ranging | manual sight settings (Page Up/Down), no laser rangefinder | laser rangefinder, automatic zeroing |
+  | Lead | none | fire control computes lead |
+  | Stabilisation | none (production vehicles have none) | 2-axis |
+  | Commander | day sight + periscopes, no night vision | own thermal sight with rangefinder |
+  | Driver | 3 periscopes + passive night device (NVG) | same + thermal; rear view camera if feasible |
+  | Observers | periscopes, day only | periscopes with NVG |
+  | Missile warning | off (`incomingMissileDetectionSystem = 0`) | on (vanilla) |
+  | Sensors, datalink | none | visual and IR sensors, sends and receives targets, reports own position |
+  | Screen panels (sensors, minimap, crew) | none | vanilla |
+  | Crew readout (`unitInfoType`) | own trimmed readout: speed, damage boxes, turret direction for gunner/commander; no heading compass, no gear | vanilla `RscUnitInfoTank` (compass, speed, gear, turret direction) |
+  | Sight readouts (`turretInfoType`) | hand-set sight distance only; commander none | Gorgon readouts |
+  | GPS / minimap (`enableGPS`) | off | on |
+
+  - [x] 1. Split the classes, add the Kai's display name (no behaviour change)
+  - [x] 2. Strip the real version: no thermal, no rangefinder/fire control, no stabilisation, missile warning off, panels removed, GPS off, NVG for gunner and driver; real rate of fire. Kai: thermal for the driver, NVG for the observers
+  - [ ] 2a. Crew readout: the vanilla readouts (`unitInfoType`) hold no heading compass, so the driver's compass comes from elsewhere. Find out where (screenshot of it in game), then decide whether the real version can drop it. Both use `RscUnitInfoTank` for now (speed, damage boxes, sight range)
+  - [ ] 3. Real gunner reticle and minimal sight readout
+  - [ ] 4. Kai systems: sensors and datalink
+  - [ ] 5. Driver rear view camera for the Kai: check whether vanilla panels can show it, otherwise record why not
+  - [ ] 6. Docs (player guide with both versions, research.md), changelog
+  - [ ] 7. Test both in game
 - [ ] Hideable external gear: in the garage and Eden's "Edit vehicle appearance", and taken off with ACE's animation interaction
   - Gear on the model (Blender coordinates, front = +Y): two jerry cans on the rear plate, centre (x ≈ 0, y ≈ -2.75, z ≈ 1.2 and 1.7); tools on the left hull side above the wheels: two long bars (crowbar / pick handle, y ≈ 0 to 1.2) and a pick or sledgehammer hanging vertically at the rear (y ≈ -2.4); a coiled orange tow cable on the left side (y ≈ -1.8 to -2.1). The rear ladder (right, x ≈ 0.5) stays, it's part of the hull. Check the right side and the front for more before starting
   - Model: split each group out of the hull by loose parts into its own named selection (`gear_jerrycans`, `gear_tools`, `gear_cable`) in LODs 1, 2, 4 and 8 (also Fire Geometry if it's in there), plus a memory point per group (`gear_*_pos`) for the ACE action

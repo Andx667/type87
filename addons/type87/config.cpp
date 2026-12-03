@@ -7,8 +7,8 @@ class CfgPatches {
         url = "https://github.com/Andx667/type87";
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"t87_main", "A3_Armor_F_Gamma_APC_Wheeled_03", "A3_Weapons_F", "A3_Weapons_F_Tank_Launchers_MRAWS"};
-        units[] = {"t87_type87_b"};
-        weapons[] = {"t87_autocannon_25mm"};
+        units[] = {"t87_type87_b", "t87_type87_kai_b"};
+        weapons[] = {"t87_autocannon_25mm", "t87_autocannon_25mm_kai"};
         VERSION_CONFIG;
     };
 };
@@ -35,12 +35,41 @@ class Optics_Gunner_APC_03: Optics_Armored {
     class Narrow;
 };
 
+class DefaultVehicleSystemsDisplayManagerLeft;
+class DefaultVehicleSystemsDisplayManagerRight;
+class VehicleSystemsTemplateLeftDriver;
+class VehicleSystemsTemplateRightDriver;
+class VehicleSystemsTemplateLeftGunner;
+class VehicleSystemsTemplateRightGunner;
+class VehicleSystemsTemplateLeftCommander;
+class VehicleSystemsTemplateRightCommander;
+
+// Real version: no screen panels (minimap, sensors, crew feeds), only the empty one.
+#define NO_PANELS \
+    class VehicleSystemsDisplayManagerComponentLeft: DefaultVehicleSystemsDisplayManagerLeft { \
+        class Components { \
+            class EmptyDisplay { \
+                componentType = "EmptyDisplayComponent"; \
+            }; \
+        }; \
+    }; \
+    class VehicleSystemsDisplayManagerComponentRight: DefaultVehicleSystemsDisplayManagerRight { \
+        class Components { \
+            class EmptyDisplay { \
+                componentType = "EmptyDisplayComponent"; \
+            }; \
+        }; \
+    }
+
 class CfgVehicles {
     class Car_F;
     class Wheeled_APC_F: Car_F {
         class NewTurret;
+        class ViewOptics;
+        class Components;
         class Turrets {
             class MainTurret: NewTurret {
+                class Components;
                 class Turrets {
                     class CommanderOptics;
                 };
@@ -76,6 +105,18 @@ class CfgVehicles {
         memoryPointDriverOptics = "driverview";
         // Three periscope blocks in the driver's hatch (view masks built by tools/optics/).
         driverOpticsModel = QPATHTOF(t87_optics_driver.p3d);
+        // Passive night driving device in place of a day periscope (image intensifier).
+        class ViewOptics: ViewOptics {
+            visionMode[] = {"Normal", "NVG"};
+        };
+
+        // Electronics of the real vehicle (1987); t87_type87_kai_base turns the 2035 systems on.
+        unitInfoType = "RscUnitInfoTank";
+        incomingMissileDetectionSystem = 0;
+        enableGPS = 0;
+        class Components: Components {
+            NO_PANELS;
+        };
 
         // Type 87: about 15 t, 305 PS (224 kW) at 2,700 rpm, 100 km/h, not amphibious (docs/research.md).
         // peakTorque is set so that the torque curve gives 224 kW at redRpm.
@@ -247,7 +288,8 @@ class CfgVehicles {
                 initElev = 0;
                 minCamElev = -90;
                 maxCamElev = 90;
-                stabilizedInAxes = 3;
+                // Production vehicles have no gun stabiliser (only the prototype had one).
+                stabilizedInAxes = 0;
                 commanding = 1;
                 // Vanilla poses made for the crew_tank01 proxies in the model (as BWMod's Puma does).
                 gunnerAction = "crew_tank01_out";
@@ -291,13 +333,23 @@ class CfgVehicles {
                 discreteDistanceInitIndex = 2;
                 soundServo[] = {"A3\Sounds_F\vehicles\armor\APC\noises\servo_APC_gunner.wss", 0.39810717, 1, 30};
                 soundServoVertical[] = {"A3\Sounds_F\vehicles\armor\APC\noises\servo_APC_gunner_vertical.wss", 0.39810717, 1, 30};
+                // Day sight with an image intensifier channel; no thermal.
                 class ViewOptics: RCWSOptics {
-                    visionMode[] = {"Normal", "TI"};
+                    visionMode[] = {"Normal", "NVG"};
                 };
                 class OpticsIn: Optics_Gunner_APC_03 {
-                    class Wide: Wide {};
-                    class Medium: Medium {};
-                    class Narrow: Narrow {};
+                    class Wide: Wide {
+                        visionMode[] = {"Normal", "NVG"};
+                    };
+                    class Medium: Medium {
+                        visionMode[] = {"Normal", "NVG"};
+                    };
+                    class Narrow: Narrow {
+                        visionMode[] = {"Normal", "NVG"};
+                    };
+                };
+                class Components: Components {
+                    NO_PANELS;
                 };
                 class Turrets: Turrets {
                     class CommanderOptics: CommanderOptics {
@@ -348,11 +400,21 @@ class CfgVehicles {
                         maxElev = 60;
                         minTurn = -360;
                         maxTurn = 360;
-                        stabilizedInAxes = 3;
+                        stabilizedInAxes = 0;
+                        // Day sight only.
                         class OpticsIn: Optics_Commander_02 {
-                            class Wide: Wide {};
-                            class Medium: Medium {};
-                            class Narrow: Narrow {};
+                            class Wide: Wide {
+                                visionMode[] = {"Normal"};
+                            };
+                            class Medium: Medium {
+                                visionMode[] = {"Normal"};
+                            };
+                            class Narrow: Narrow {
+                                visionMode[] = {"Normal"};
+                            };
+                        };
+                        class Components {
+                            NO_PANELS;
                         };
                     };
                 };
@@ -510,25 +572,179 @@ class CfgVehicles {
         faction = "t87_jgsdf";
         editorPreview = QPATHTOF(data\ui\t87_type87_b.jpg);
     };
+
+    // Fictional modernized version: same vehicle with Arma's 2035 electronics (sights, fire
+    // control, sensors). The base class holds the real version; this overrides the electronics.
+    class t87_type87_kai_base: t87_type87_base {
+        displayName = CSTRING(DisplayNameKai);
+
+        class ViewOptics: ViewOptics {
+            visionMode[] = {"Normal", "NVG", "TI"};
+            thermalMode[] = {0, 1};
+        };
+        incomingMissileDetectionSystem = 16;
+        enableGPS = 1;
+        class Components: Components {
+            class VehicleSystemsDisplayManagerComponentLeft: VehicleSystemsTemplateLeftDriver {};
+            class VehicleSystemsDisplayManagerComponentRight: VehicleSystemsTemplateRightDriver {};
+        };
+
+        class Turrets: Turrets {
+            class MainTurret: MainTurret {
+                weapons[] = {"t87_autocannon_25mm_kai", "LMG_coax_ext"};
+                stabilizedInAxes = 3;
+                class ViewOptics: ViewOptics {
+                    visionMode[] = {"Normal", "TI"};
+                };
+                class OpticsIn: OpticsIn {
+                    class Wide: Wide {
+                        visionMode[] = {"Normal", "NVG", "TI"};
+                    };
+                    class Medium: Medium {
+                        visionMode[] = {"Normal", "NVG", "TI"};
+                    };
+                    class Narrow: Narrow {
+                        visionMode[] = {"Normal", "NVG", "TI"};
+                    };
+                };
+                class Components: Components {
+                    class VehicleSystemsDisplayManagerComponentLeft: VehicleSystemsTemplateLeftGunner {};
+                    class VehicleSystemsDisplayManagerComponentRight: VehicleSystemsTemplateRightGunner {};
+                };
+                class Turrets: Turrets {
+                    class CommanderOptics: CommanderOptics {
+                        stabilizedInAxes = 3;
+                        class OpticsIn: OpticsIn {
+                            class Wide: Wide {
+                                visionMode[] = {"Normal", "NVG", "TI"};
+                            };
+                            class Medium: Medium {
+                                visionMode[] = {"Normal", "NVG", "TI"};
+                            };
+                            class Narrow: Narrow {
+                                visionMode[] = {"Normal", "NVG", "TI"};
+                            };
+                        };
+                        class Components: Components {
+                            class VehicleSystemsDisplayManagerComponentLeft: VehicleSystemsTemplateLeftCommander {};
+                            class VehicleSystemsDisplayManagerComponentRight: VehicleSystemsTemplateRightCommander {};
+                        };
+                    };
+                };
+            };
+            class ObserverTurret: ObserverTurret {
+                class ViewOptics: ViewOptics {
+                    visionMode[] = {"Normal", "NVG"};
+                };
+                class ViewGunner: ViewOptics {};
+            };
+            class FrontObserverTurret: FrontObserverTurret {
+                class ViewOptics: ViewOptics {
+                    visionMode[] = {"Normal", "NVG"};
+                };
+                class ViewGunner: ViewOptics {};
+            };
+        };
+
+        // The Kai's cannon has fire control; the animations follow whichever cannon is fitted.
+        class AnimationSources: AnimationSources {
+            class revolving_cannon: revolving_cannon {
+                weapon = "t87_autocannon_25mm_kai";
+            };
+            class recoil_source: recoil_source {
+                weapon = "t87_autocannon_25mm_kai";
+            };
+        };
+    };
+    class t87_type87_kai_b: t87_type87_kai_base {
+        scope = 2;
+        scopeCurator = 2;
+        side = 1;
+        faction = "t87_jgsdf";
+        editorPreview = QPATHTOF(data\ui\t87_type87_b.jpg);
+    };
 };
 
 class CfgWeapons {
     class autocannon_Base_F;
     class autocannon_30mm_CTWS: autocannon_Base_F {
-        class HE;
-        class AP;
+        class HE: autocannon_Base_F {
+            class player;
+            class close;
+            class short;
+            class medium;
+            class far;
+        };
+        class AP: autocannon_Base_F {
+            class player;
+            class close;
+            class short;
+            class medium;
+            class far;
+        };
     };
-    // Oerlikon KBA 25 mm, built on the vanilla 30 mm (same fire modes and rate of fire).
+    // Oerlikon KBA 25 mm, built on the vanilla 30 mm (same fire modes). Real version: no fire
+    // control (no laser ranging, no lead); the sight range is set by hand (Page Up/Down).
+    // reloadTime 0.1 = the real 600 rds/min; set in every mode, as they inherit the vanilla 0.3.
     class t87_autocannon_25mm: autocannon_30mm_CTWS {
         author = AUTHOR;
         displayName = CSTRING(Autocannon);
+        ballisticsComputer = 0;
+        FCSMaxLeadSpeed = 0;
         class HE: HE {
             displayName = CSTRING(Autocannon);
             magazines[] = {"t87_150Rnd_25mm_HEI_shells_Tracer_Red"};
+            ballisticsComputer = 0;
+            FCSMaxLeadSpeed = 0;
+            class player: player {
+                reloadTime = 0.1;
+            };
+            class close: close {
+                reloadTime = 0.1;
+            };
+            class short: short {
+                reloadTime = 0.1;
+            };
+            class medium: medium {
+                reloadTime = 0.1;
+            };
+            class far: far {
+                reloadTime = 0.1;
+            };
         };
         class AP: AP {
             displayName = CSTRING(Autocannon);
             magazines[] = {"t87_50Rnd_25mm_APDS_shells_Tracer_Red"};
+            ballisticsComputer = 0;
+            FCSMaxLeadSpeed = 0;
+            class player: player {
+                reloadTime = 0.1;
+            };
+            class close: close {
+                reloadTime = 0.1;
+            };
+            class short: short {
+                reloadTime = 0.1;
+            };
+            class medium: medium {
+                reloadTime = 0.1;
+            };
+            class far: far {
+                reloadTime = 0.1;
+            };
+        };
+    };
+    // Kai: the same cannon with the vanilla fire control (laser ranging, automatic zeroing, lead).
+    class t87_autocannon_25mm_kai: t87_autocannon_25mm {
+        ballisticsComputer = 2 + 16;
+        FCSMaxLeadSpeed = 30.5556;
+        class HE: HE {
+            ballisticsComputer = 2 + 16;
+            FCSMaxLeadSpeed = 30.5556;
+        };
+        class AP: AP {
+            ballisticsComputer = 2 + 16;
+            FCSMaxLeadSpeed = 30.5556;
         };
     };
 };

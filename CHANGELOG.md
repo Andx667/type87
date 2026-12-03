@@ -15,4 +15,5 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Added
 
-* Type 87 - Add the Type 87 RCV for BLUFOR (faction JGSDF): 6x6 armoured car with a 25 mm Oerlikon KBA, coaxial machine gun, smoke launchers and a crew of five by Andx
+* Type 87 - Add the Type 87 RCV for BLUFOR (faction JGSDF): 6x6 armoured car with a 25 mm Oerlikon KBA, coaxial machine gun, smoke launchers and a crew of five, with the real vehicle's 1987 sights and no fire control by Andx
+* Type 87 - Add the Type 87 RCV Kai, a fictional modernized version with thermal sights, fire control, stabilisation, missile warning and GPS by Andx

@@ -16,6 +16,11 @@
             <German>Typ 87 RCV</German>
             <Japanese>87式偵察警戒車</Japanese>
         </Key>
+        <Key ID="STR_t87_type87_DisplayNameKai">
+            <English>Type 87 RCV Kai</English>
+            <German>Typ 87 RCV Kai</German>
+            <Japanese>87式偵察警戒車改</Japanese>
+        </Key>
         <Key ID="STR_t87_type87_Faction">
             <English>JGSDF</English>
             <German>JGSDF</German>

@@ -14,6 +14,7 @@ Research for the "real" version and as the base for the "modernized" one. Status
 | RHM | [Rheinmetall KBA brochure](https://www.rheinmetall.com/Rheinmetall%20Group/brochure-download/Weapon-Ammmunition/D867e0125-Oerlikon-automatic-cannon-KBA-25x137.pdf) | Gun manufacturer. |
 | NW | [NavWeaps KBA](https://navweaps.com/Weapons/WNIT_25mm-80_KBA.php) | Muzzle velocities per round. |
 | T82 | [Type 82 (ENW)](https://en.wikipedia.org/wiki/Type_82_Command_and_Communication_Vehicle) | Shares the lower hull and automotive parts. |
+| NIC | [Niconico Pedia](https://dic.nicovideo.jp/a/87%E5%BC%8F%E5%81%B5%E5%AF%9F%E8%AD%A6%E6%88%92%E8%BB%8A), [Pixiv Encyclopedia](https://dic.pixiv.net/a/87%E5%BC%8F%E5%81%B5%E5%AF%9F%E8%AD%A6%E6%88%92%E8%BB%8A) | Fan encyclopedias, not primary. Only sources found on stabilisation. |
 
 Game wikis (War Thunder, Wargame) were found but not used as sources.
 
@@ -83,7 +84,7 @@ Doors: left side between axles 2 and 3; right side between axles 1 and 2, openin
 | --- | --- | --- | --- |
 | Main gun | 25 mm Oerlikon KBA (KBA-B02), 25x137 mm, 80 calibres, gas-operated, licence-built by Japan Steel Works | JAW, ENW, AT | vanilla 30 mm with 25 mm rounds |
 | Feed | dual belt feed, instant switch between AP and HE | JAW, RHM | two muzzles (HE/AP) – matches |
-| Rate of fire | up to 600 rds/min; rapid single shot up to 175 rds/min | RHM, AT | 200 rds/min (vanilla 30 mm) |
+| Rate of fire | up to 600 rds/min; rapid single shot up to 175 rds/min | RHM, AT | 600 rds/min |
 | HEI-T muzzle velocity | 1,100 m/s | NW, Nammo | 1,100 m/s |
 | APDS-T muzzle velocity | 1,335 m/s; penetrates 25 mm at 30° at 2,000 m | JAW, ENW, NW | 1,335 m/s |
 | Other KBA rounds | SAPHEI-T, TP-T, TPDS-T, APFSDS-T | AT | – |
@@ -100,10 +101,11 @@ Doors: left side between axles 2 and 3; right side between axles 1 and 2, openin
 
 | Seat | Real | Sources | Our build |
 | --- | --- | --- | --- |
-| Gunner | day/night sight; night channel is low-light (image intensifier); aimed by hand, no automatic fire control | MOD, JAW, AT, [trafficnews](https://trafficnews.jp/post/80675/3) | Gorgon sight with thermal and automatic zeroing |
-| Commander | roof-mounted sight + 6 periscopes; no night sight mentioned | AT | Gorgon commander sight with thermal |
-| Driver | periscopes; low-light night driving device | MOD, JAW, AT | plain view |
-| Magnification, rangefinder, stabilisation | not found | – | – |
+| Gunner | day/night sight; night channel is low-light (image intensifier); aimed by hand, no automatic fire control | MOD, JAW, AT, [trafficnews](https://trafficnews.jp/post/80675/3) | day + NVG, sight range set by hand, no lead (Kai: Gorgon sight with thermal and fire control) |
+| Commander | roof-mounted sight + 6 periscopes; no night sight mentioned | AT | day only (Kai: thermal) |
+| Driver | periscopes; low-light night driving device | MOD, JAW, AT | three-periscope view, NVG (Kai: also thermal) |
+| Stabilisation | the prototype had a gun stabiliser, production vehicles don't; no anti-sway device | NIC | none (Kai: both axes) |
+| Magnification, rangefinder | not found | – | – |
 | Radios | not named; antennas on both turret sides | AT | – |
 
 No source mentions a thermal sight or a laser rangefinder.
@@ -139,6 +141,15 @@ No source mentions a thermal sight or a laser rangefinder.
 - Gearbox: 6 forward gears, but automatic.
 - Smoke: vanilla behaviour, two salvos of six grenades (matches the early 2x3 tubes).
 - Applied: driver front right, engine at 2,700 rpm, 6 gears, rear observer seat, MAAWS in the inventory. Get-in points at the real doors are still open (TODO.md).
+
+## Decisions: real version and Kai (2026-12-03)
+
+- Two versions on one model: the real Type 87 (`t87_type87_b`) with 1987 technology, and the fictional Type 87 RCV Kai (`t87_type87_kai_b`) with Arma's 2035 electronics. The plan is in TODO.md.
+- Kai: electronics only (sights, fire control, sensors, readouts), since the model is the same. No new weapons or ammunition.
+- Stabilisation: none on the real version (production vehicles have no stabiliser, NIC; War Thunder's wiki and forum say the same, not used as sources). The Kai is stabilised in both axes.
+- Rate of fire: the real 600 rds/min, on both versions.
+- Damage boxes (HULL, ENG, FUEL…) stay on the real version's crew readout for playability, although a 1987 crew wouldn't have them.
+- Factions: JGSDF only for now; NATO with other camouflage later.
 
 ## Open questions
 

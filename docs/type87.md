@@ -2,6 +2,8 @@
 
 The Type 87 reconnaissance and patrol vehicle is the JGSDF's wheeled scout car, built by Komatsu from 1987. In Eden and Zeus it is under **BLUFOR > JGSDF > APCs** as **Type 87 RCV** (classname `t87_type87_b`).
 
+A fictional modernized version, **Type 87 RCV Kai** (classname `t87_type87_kai_b`), is listed next to it. It is the same vehicle and weapons with Arma's 2035 electronics; see [Real version and Kai](#real-version-and-kai).
+
 ## Crew
 
 | Seat | Where | What they do |
@@ -22,13 +24,27 @@ Turned out, the gunner and commander use their own weapons and binoculars. They 
 | 7.62 mm coaxial machine gun | 4,000 rounds (2 belts of 2,000) |
 | Smoke launchers (commander) | 2 salvos of 6 grenades |
 
-The cannon fires at the rate of the Gorgon's 30 mm cannon, which it is based on. Elevation is -10° to +45°.
+The cannon fires at the real KBA's 600 rounds per minute. Elevation is -10° to +45°.
 
 The cargo holds an MAAWS recoilless rifle with 4 HEAT and 2 HE rounds, standing in for the Carl Gustaf the real crew carries.
 
-## Sights
+## Real version and Kai
 
-For now the gunner and commander have the Gorgon's sights, with thermal imaging and automatic ranging. A version with the real vehicle's period sights (no thermal imaging) is planned.
+The **Type 87 RCV** has the real vehicle's 1987 equipment. The **Type 87 RCV Kai** keeps the vehicle and its weapons and adds Arma's 2035 electronics.
+
+| | Type 87 RCV | Type 87 RCV Kai |
+| --- | --- | --- |
+| Gunner's sight | day and night vision (image intensifier) | day, night vision, thermal |
+| Ranging | by hand: set the sight range with Page Up/Down | laser rangefinder, automatic ranging |
+| Lead on moving targets | aim off by eye | computed by the fire control |
+| Gun stabilisation | none: the sight moves with the hull | stabilised |
+| Commander's sight | day only, not stabilised | day, night vision, thermal, stabilised |
+| Driver | periscopes, night vision | periscopes, night vision, thermal |
+| Observers | periscopes, day only | periscopes with night vision |
+| Missile warning | none | yes |
+| GPS and screen panels (minimap, sensors, crew feeds) | none | yes |
+
+Both show the crew readout with speed, damage and the sight range. The gunner's sight picture is still the Gorgon's on both; a plain period reticle for the real version is planned.
 
 ## Mobility
 
