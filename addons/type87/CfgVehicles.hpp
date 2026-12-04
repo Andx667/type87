@@ -164,10 +164,21 @@ class CfgVehicles {
         memoryPointsGetInDriver = "pos driver";
         memoryPointsGetInDriverDir = "pos driver dir";
 
-        // No crew proxies or view LODs yet: crew stays hidden and looks through optics.
+        // No view LODs: the crew look through optics. The driver sits on crew_tank01\driver in the
+        // central keel, near the centreline and behind the hatch: the model is an exterior shell with no
+        // room for legs under the hatches or in the nose (they stuck out between and in front of the wheels). Turned in, the driver uses the
+        // observers' upright pose; the Gorgon driver's reclined pose put the feet through the front plate.
+        // forceHideDriver has no effect with viewDriverInExternal, so the body has to fit the shell.
+        // Only within about 5 cm of the centreline is the body hidden from both front wheel wells, so the
+        // driver and front observer sit almost on top of each other (not visible without an interior).
         driverAction = "Driver_APC_Wheeled_03_cannon_F_out";
-        driverInAction = "Driver_APC_Wheeled_03_cannon_F_in";
+        driverInAction = "Commander_APC_Wheeled_03_cannon_F_in";
         forceHideDriver = 1;
+        // Turned in, crew are put on the proxy in this LOD; the default (a view LOD) doesn't exist here.
+        // Only used for placing the driver: driverForceOptics keeps the view in the periscopes.
+        LODDriverTurnedIn = 1;
+        // Needed with no view LODs: without it the driver is put at the model origin, not on the proxy.
+        viewDriverInExternal = 1;
         driverForceOptics = 1;
         memoryPointDriverOptics = "driverview";
         // Three periscope blocks in the driver's hatch (view masks built by tools/optics/).
@@ -620,6 +631,9 @@ class CfgVehicles {
                 body = "obsTurret";
                 gun = "obsGun";
                 gunnerName = CSTRING(RearObserver);
+                // Seated on crew_tank01\commander 2 (front observer 3), in the keel like the driver.
+                // The Gorgon's own proxies (apc_wheeled_03) aren't in the game data, so they can't be used.
+                proxyType = "CPCommander";
                 proxyIndex = 2;
                 primaryGunner = 0;
                 primaryObserver = 0;
@@ -640,6 +654,10 @@ class CfgVehicles {
                 outGunnerMayFire = 0;
                 inGunnerMayFire = 0;
                 forceHideGunner = 1;
+                // As for the driver: seat the observer on the proxy in LOD 1 (gunnerForceOptics keeps the view in the periscope).
+                LODTurnedIn = 1;
+                // As for the driver: puts the observer on the proxy instead of the model origin.
+                viewGunnerInExternal = 1;
                 gunnerForceOptics = 1;
                 memoryPointGunnerOptics = "observerview";
                 gunnerOpticsModel = QPATHTOF(t87_optics_observer.p3d);
