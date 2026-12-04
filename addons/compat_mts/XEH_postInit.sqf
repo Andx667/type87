@@ -8,10 +8,12 @@ if (!hasInterface) exitWith {};
 // game with mts_map_fnc_getPlaceMapOnVehicleParams (Arma recentres the model, Blender values
 // don't fit). That function returns world vectors and the vehicle was turned when measuring, so
 // they were turned back into the model: up is the plate's normal (door: out to the left, 21° up;
-// glacis: forward, 25° from vertical), dir lies level across the plate.
+// glacis: forward, 25° from vertical), dir lies level across the plate. Eden had put both maps
+// 0.17 m (door) and 0.25 m (glacis) off the plate, so they were moved in along up, checked in
+// game with attachTo.
 private _spots = [
-    [[-1.29483, -0.785156, -0.580101], [[-0.0068, 0.9998, -0.0172], [-0.9296, 0, 0.3686]]], // left side door
-    [[-0.00895691, 2.31348, -0.325417], [[1, 0, 0], [0, 0.4229, 0.9062]]]                    // front glacis
+    [[-1.1368, -0.785156, -0.64276], [[-0.0068, 0.9998, -0.0172], [-0.9296, 0, 0.3686]]],   // left side door
+    [[-0.00896, 2.20776, -0.55197], [[1, 0, 0], [0, 0.4229, 0.9062]]]                        // front glacis
 ];
 
 {
