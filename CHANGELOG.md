@@ -21,3 +21,4 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * Type 87 - Add hideable axe, pick, long bars, antennas, mirrors and headlight guards by Andx
 * Type 87 - Add paint schemes: JGSDF without markings, US woodland, green and desert by Andx
 * Type 87 - Add a damage model like the Gorgon's: armour plates that stop 7.62 mm from the front and sides, and separately damaged hull, engine, fuel tank, wheels, turret and gun by Andx
+* Type 87 - Add MTS Enhanced support: players can put their map on the left side door by Andx

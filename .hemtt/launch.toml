@@ -18,3 +18,9 @@ extends = "default"
 workshop = [
     "463939057", # ACE3
 ]
+
+[mts]
+extends = "ace"
+workshop = [
+    "2799167087" # MTS Enhanced
+]

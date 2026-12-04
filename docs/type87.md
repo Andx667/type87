@@ -85,6 +85,8 @@ Gear on the outside of the vehicle can be hidden piece by piece: in the Virtual 
 
 With ACE, players can take the jerry cans and the shovel off with the ACE interaction menu at the item (**Take jerry can**, **Take shovel**): the shovel goes into the inventory as an entrenching tool, each jerry can is put on the ground next to the player (with ACE refuel they hold fuel and can be carried and used to refuel). There is no action to put them back.
 
+With [MTS Enhanced](https://github.com/Metis-Team/mts_enhanced) (its map component, which needs ACE), players standing outside the vehicle can put their map on the left side door with the ACE interaction menu (**Place map**). Anyone can then open it or pick it up. There is room for one map per vehicle. Mods with their own Type 87 variants can add the action to their classes with `mts_map_fnc_placeMapOnVehicle` and the values in `addons/compat_mts/XEH_postInit.sqf`.
+
 ## Mobility
 
 | | |
