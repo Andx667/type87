@@ -129,4 +129,5 @@ The real armour thickness is not published; the values above are chosen for game
 ## Not done yet
 
 - No interior: turned in, the crew look through their sights only.
+- The model and textures are high detail, so the game stutters noticeably the first time a Type 87 spawns or comes into view while it loads them. It goes away after that.
 - The editor picture and map icon are still the Gorgon's.
