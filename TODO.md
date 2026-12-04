@@ -46,9 +46,9 @@
 - [x] Non-Japanese generic camouflage pattern: paint schemes JGSDF without markings, US woodland, green and desert (`TextureSources`, built by `tools/camo/`)
 - [ ] ACE integration where possible
 - [ ] ACRE integration where possible
-- [ ] [MTS Enhanced](https://github.com/Metis-Team/mts_enhanced) map on the hull, as the optional subaddon `addons/compat_mts/`
+- [x] [MTS Enhanced](https://github.com/Metis-Team/mts_enhanced) map on the hull, as the optional subaddon `addons/compat_mts/`
   - [x] Left side door (`addons/compat_mts/`, values measured in game)
-  - [ ] Front glacis, as a second spot (see below)
+  - [x] Front glacis, as a second spot
   - MTS's map addon (`mts_map`, needs ACE) adds an ACE action "Place map" to vehicles registered with its public function `mts_map_fnc_placeMapOnVehicle`: `[class, offset, [vectorDir, vectorUp]] call mts_map_fnc_placeMapOnVehicle`. Players outside the vehicle put their map on it; anyone can then open or pick it up. One map per vehicle at a time, so register one point
   - Subaddon: `requiredAddons[] = {"t87_type87", "mts_map"}`, `skipWhenMissingDependencies = 1`; call the function in `XEH_postInit.sqf` (it exits by itself without an interface) for `t87_type87_b` and later variants
   - Point: the front glacis, centred in front of the driver and front observer hatches. The plate is flat and clear of rails and lights over about 0.9 m wide × 0.5 m along the slope, sloping 25° down to the front. In Blender coordinates: centre (0, 2.25, 1.49), up vector (0, 0.42, 0.91), map top towards the hull, `vectorDir` (0, -0.91, 0.42), readable from in front of the vehicle. The 25 mm barrel passes 0.5–0.7 m above it, also at -10° elevation
