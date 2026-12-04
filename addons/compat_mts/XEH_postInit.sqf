@@ -12,7 +12,7 @@ if (!hasInterface) exitWith {};
 // 0.17 m (door) and 0.25 m (glacis) off the plate, so they were moved in along up, checked in
 // game with attachTo.
 private _spots = [
-    [[-1.1368, -0.785156, -0.64276], [[-0.0068, 0.9998, -0.0172], [-0.9296, 0, 0.3686]]],   // left side door
+    [[-1.1368, -0.785156, -0.64276], [[0.0068, -0.9998, 0.0172], [-0.9296, 0, 0.3686]]],    // left side door
     [[-0.00896, 2.20776, -0.55197], [[1, 0, 0], [0, 0.4229, 0.9062]]]                        // front glacis
 ];
 
