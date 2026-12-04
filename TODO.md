@@ -60,4 +60,4 @@
 - [ ] Crew: seat proxies, driver/gunner/commander view LODs, turning out, passenger seats
 - [x] Own editor preview (generated with `hemtt photoshoot`)
 - [x] LOD 4 (`4.000 Resolution`) is badly broken up by the reduction (hull and wheels); rebuild it from LOD 2 (`tools/lods/build_lods.py`, which also rebuilds LOD 8 from LOD 4)
-- [ ] Once published on the Workshop: its ID in `meta.cpp` and a Workshop badge in the README
+- [x] Once published on the Workshop: its ID in `meta.cpp` and a Workshop badge in the README

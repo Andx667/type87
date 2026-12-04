@@ -11,6 +11,9 @@
     <a href="https://github.com/Andx667/type87/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue?style=flat-square" alt="Type 87 RCV License">
     </a>
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850501656">
+        <img src="https://img.shields.io/steam/subscriptions/3850501656?style=flat-square&label=Workshop" alt="Type 87 RCV on the Steam Workshop">
+    </a>
     <br>
     <img src="https://img.shields.io/github/actions/workflow/status/Andx667/type87/check.yml?style=flat-square&label=Check" alt="Check">
     <img src="https://img.shields.io/github/actions/workflow/status/Andx667/type87/validate.yml?style=flat-square&label=Validate" alt="Validate">
@@ -23,6 +26,7 @@ __Type 87 RCV__ (T87) adds the Japan Ground Self-Defense Force's Type 87 reconna
 The project is entirely __open-source__ and any contributions are welcome.
 
 Vehicle guide (crew, weapons, both versions, paint schemes, gear, armour, mod support): [docs/type87.md](./docs/type87.md)
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3850501656>
 Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features
