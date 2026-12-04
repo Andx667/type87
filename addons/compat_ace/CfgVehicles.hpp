@@ -1,6 +1,10 @@
 class CfgVehicles {
     class Wheeled_APC_F;
     class t87_type87_base: Wheeled_APC_F {
+        // Cook-off fire jets come out of these selections; ACE's Wheeled_APC_F default
+        // (poklop_gunner, poklop_commander) doesn't exist on this model.
+        ace_cookoff_cookoffSelections[] = {"hatch_gunner", "hatch_commander"};
+
         // ACE take-off actions for the external gear: each class is named after the animation
         // source that hides the item (t87_type87, AnimationSources) and shows up at the item's
         // memory point. Classnames in items[] that aren't inventory items are put on the ground.
@@ -26,5 +30,11 @@ class CfgVehicles {
                 duration = 4;
             };
         };
+    };
+    // Hunter-killer: the gunner can watch the commander's sight, the commander can watch and
+    // slew the main turret onto their target (ACE default {{{0}, 1}, {{0,0}, 3}}, which matches
+    // this turret layout). Kai only: the real 1987 vehicle has no such link.
+    class t87_type87_kai_base: t87_type87_base {
+        ace_hunterkiller = 1;
     };
 };
