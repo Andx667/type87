@@ -8,7 +8,7 @@ Arma 3 mod built on CBA, packaged with HEMTT. It runs inside large modsets next 
 - **Scope**: the JGSDF Type 87 reconnaissance and patrol vehicle; values follow the real vehicle (`docs/research.md`) unless a gameplay reason is written down
 - **Assets**: "Type 87 ARV" by Mikhail_Zelenov (Sketchfab, CC BY 4.0), credited wherever the mod is published. Blender source `type87_work.blend` (collection `Type87` = parts, `P3D` = LODs, exported with Arma 3 Object Builder); textures via `tools/convert_textures.py`; promo images via `tools/promo/build_promo.py`
 - **Licence**: code MIT, model and textures CC BY 4.0
-- **Git**: private repo; commit directly to `main` (no feature branches or PRs for now), push only when asked
+- **Git**: every change goes through a feature branch and a PR, never directly to `main`; push and open PRs only when asked
 
 ## Guiding principles
 
@@ -83,7 +83,7 @@ A behaviour change without matching docs updates is incomplete.
 
 ## Git workflow
 
-- While the repo is private, commit directly to `main`. Once it goes public, switch to feature branches (`<type>/<component>-<short-description>`) and PRs following `.github/PULL_REQUEST_TEMPLATE.md`.
+- Work on feature branches (`<type>/<component>-<short-description>`) and open PRs following `.github/PULL_REQUEST_TEMPLATE.md`; never commit directly to `main`.
 - One topic per commit; formatting and unrelated fixes get their own commit.
 - Commit messages: `Component - Add|Fix|Change|Remove {changes}`, written for players (they become release notes).
 
