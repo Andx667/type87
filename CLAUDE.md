@@ -58,6 +58,8 @@ Other mods, missions and Zeus users depend on these. Treat them as a contract.
 
 Follow the ACE3 coding guidelines: <https://ace3.acemod.org/wiki/development/coding-guidelines>
 
+The authoritative reference for SQF commands (syntax, arguments, locality, effects) and related engine behaviour is the HEMTT wiki: <https://wiki.hemtt.dev/#/>. Check it there before using a command, and prefer it over other sources when they disagree.
+
 - Component layout: `addons/<component>/` with `$PBOPREFIX$`, `config.cpp`, `script_component.hpp`, XEH files, `functions/fnc_*.sqf`, `README.md`.
 - Macros (`GVAR`, `QGVAR`, `EGVAR`, `FUNC`, `EFUNC`, `QPATHTOF`) instead of hardcoded prefixed strings.
 - Every function has the ACE header (`Author`, description, `Arguments`, `Return Value`, `Example`, `Public`).
