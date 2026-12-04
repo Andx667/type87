@@ -14,7 +14,7 @@ A fictional modernized version, **Type 87 RCV Kai** (classname `t87_type87_kai_b
 | Rear observer | hull rear left | watches the rear through a fixed periscope just behind the turret |
 | Front observer | hull front left | watches ahead through his hatch periscope |
 
-Turned out, the gunner and commander use their own weapons and binoculars. They can't fire the vehicle's weapons while turned out.
+The driver and both observers stay turned in and sit inside the hull, near its centreline. Turned out, the gunner and commander use their own weapons and binoculars. They can't fire the vehicle's weapons while turned out.
 
 ## Weapons
 
