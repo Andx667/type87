@@ -87,6 +87,8 @@ With ACE, players can take the jerry cans and the shovel off with the ACE intera
 
 With [MTS Enhanced](https://github.com/Metis-Team/mts_enhanced) (its map component, which needs ACE), players standing outside the vehicle can put their map on the left side door or the front glacis with the ACE interaction menu (**Place map**). Anyone can then open it or pick it up. Mods with their own Type 87 variants can add the action to their classes with `mts_map_fnc_placeMapOnVehicle` and the values in `addons/compat_mts/XEH_postInit.sqf`.
 
+With [ACRE2](https://github.com/IDI-Systems/acre2) (and ACE), the crew talk on a crew intercom, the commander as master. There are two vehicle radios, both PRC-117F, which every crew seat can use: driver, gunner, commander and both observers. Infantry outside can talk to the crew through the infantry phone at the rear left.
+
 ## Mobility
 
 | | |

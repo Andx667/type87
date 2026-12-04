@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="t87">
+    <Package name="compat_acre">
+        <Key ID="STR_t87_compat_acre_Rack2">
+            <English>Second radio</English>
+            <German>Zweites Funkgerät</German>
+            <Japanese>第2無線機</Japanese>
+        </Key>
+        <Key ID="STR_t87_compat_acre_Rack2Short">
+            <English>Rad2</English>
+            <German>Fu2</German>
+            <Japanese>無線2</Japanese>
+        </Key>
+    </Package>
+</Project>

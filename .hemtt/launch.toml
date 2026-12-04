@@ -24,3 +24,9 @@ extends = "ace"
 workshop = [
     "2799167087" # MTS Enhanced
 ]
+
+[acre]
+extends = "ace"
+workshop = [
+    "751965892", # ACRE2
+]

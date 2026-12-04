@@ -48,7 +48,7 @@ Repository layout:
 - `tools/armour/build_armour.py`: builds the Fire Geometry (armour plates, engine, fuel tank) and the Hit-points LOD in the Blender source
 - `tools/promo/build_promo.py`: renders the promo images, the launcher picture, the logo and the editor preview from the Blender source
 
-Binaries are stored with Git LFS (`git lfs install` before cloning). Build with `hemtt build`, test with `hemtt launch`, which opens the VR test mission `.hemtt/missions/t87_test.VR` in the editor (press Play): both versions to crew, range and mil-scale targets, sensor and datalink targets, and a row of vehicles at doubling distances for the LODs; the layout is described at the top of its `init.sqf`. `hemtt launch ace` does the same with ACE3 loaded, `hemtt launch mts` with ACE3 and MTS Enhanced.
+Binaries are stored with Git LFS (`git lfs install` before cloning). Build with `hemtt build`, test with `hemtt launch`, which opens the VR test mission `.hemtt/missions/t87_test.VR` in the editor (press Play): both versions to crew, range and mil-scale targets, sensor and datalink targets, and a row of vehicles at doubling distances for the LODs; the layout is described at the top of its `init.sqf`. `hemtt launch ace` does the same with ACE3 loaded, `hemtt launch mts` with ACE3 and MTS Enhanced, `hemtt launch acre` with ACE3 and ACRE2.
 
 ## Credits
 

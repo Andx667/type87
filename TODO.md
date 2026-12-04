@@ -45,7 +45,7 @@
   - [x] Garage only (no ACE action): the axe below the shovel, the pick head at the rear corner (the "pick or sledgehammer" above), the two long bars, the antenna whips, the mirrors and the headlight wire guards. There is no tow cable on the model: the orange coil is the shovel's handle. The right side has only handles and fittings, the rear deck no stowed gear
 - [x] Non-Japanese generic camouflage pattern: paint schemes JGSDF without markings, US woodland, green and desert (`TextureSources`, built by `tools/camo/`)
 - [ ] ACE integration where possible
-- [ ] ACRE integration where possible
+- [x] ACRE integration where possible (`addons/compat_acre/`: crew intercom, two PRC-117F for the whole crew, infantry phone)
 - [x] [MTS Enhanced](https://github.com/Metis-Team/mts_enhanced) map on the hull, as the optional subaddon `addons/compat_mts/`
   - [x] Left side door (`addons/compat_mts/`, values measured in game)
   - [x] Front glacis, as a second spot
@@ -62,7 +62,7 @@
 - [x] Armour: Hit-points LOD, armour materials and component selections in the Fire Geometry, `HitPoints` config
 - [ ] Test in game: armour against 7.62 mm and 12.7 mm (front, side, rear), engine and fuel hits from the rear, wheel and turret damage, crew survival against RPGs
 - [ ] Get-in points at the real doors (left between axles 2 and 3, right between axles 1 and 2); currently Gorgon-like sides and rear
-- [ ] Rear observer: view like the driver's, but facing rearwards; later access to the radios (ACRE)
+- [ ] Rear observer: view like the driver's, but facing rearwards; access to the radios (ACRE) done
 - [ ] Crew: seat proxies, driver/gunner/commander view LODs, turning out, passenger seats
 - [x] Own editor preview (rendered by `tools/promo/build_promo.py`)
 - [x] LOD 4 (`4.000 Resolution`) is badly broken up by the reduction (hull and wheels); rebuild it from LOD 2 (`tools/lods/build_lods.py`, which also rebuilds LOD 8 from LOD 4)
