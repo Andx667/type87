@@ -57,9 +57,9 @@
 - [ ] Test in game: armour against 7.62 mm and 12.7 mm (front, side, rear), engine and fuel hits from the rear, wheel and turret damage, crew survival against RPGs
 - [x] Get-in points at the real doors (left between axles 2 and 3, right between axles 1 and 2)
 - [x] Rear observer: view like the driver's, but facing rearwards; access to the radios (ACRE)
-- [ ] Crew (the real vehicle carries its crew of five and no passengers, so no passenger seats)
+- [x] Crew (the real vehicle carries its crew of five and no passengers, so no passenger seats)
   - [x] Seat proxies for the driver and both observers (in the hull's central keel, see `addons/type87/README.md`)
-  - [ ] Turning out for the driver and front observer: hatch lids cut out of the hull, hinge animations, turned-out poses
+  - Not planned: turning out for the driver and front observer. The driver's opening lid is small and lies right under the gun; for the front observer it was built and dropped, because the only fitting vanilla turned-out pose is seated with the knees forward, so either the knees go through the glacis or the body sits too low and too far back in the hatch
   - Not planned: interior and view LODs
 - [x] Own editor preview (generated with `hemtt photoshoot`)
 - [x] LOD 4 (`4.000 Resolution`) is badly broken up by the reduction (hull and wheels); rebuild it from LOD 2 (`tools/lods/build_lods.py`, which also rebuilds LOD 8 from LOD 4)
