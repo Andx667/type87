@@ -44,16 +44,10 @@
   - [x] Jerry cans and the shovel (left side, above the rear wheels): selections `gear_jerrycan_1`/`gear_jerrycan_2`/`gear_shovel` by `tools/gear/build_gear.py`, sources `t87_hide_jerrycan_1`/`t87_hide_jerrycan_2`/`t87_hide_shovel`, ACE actions in `compat_ace` (one `Land_CanisterFuel_F` per can on the ground, `ACE_EntrenchingTool`)
   - [x] Garage only (no ACE action): the axe below the shovel, the pick head at the rear corner (the "pick or sledgehammer" above), the two long bars, the antenna whips, the mirrors and the headlight wire guards. There is no tow cable on the model: the orange coil is the shovel's handle. The right side has only handles and fittings, the rear deck no stowed gear
 - [x] Non-Japanese generic camouflage pattern: paint schemes JGSDF without markings, US woodland, green and desert (`TextureSources`, built by `tools/camo/`)
-- [ ] ACE integration where possible
+- [x] ACE integration where possible (`addons/compat_ace/`: gear actions, hunter-killer on the Kai, cook-off from the turret hatches; the rest is ACE's `Wheeled_APC_F` default)
 - [x] ACRE integration where possible (`addons/compat_acre/`: crew intercom, two PRC-117F for the whole crew, infantry phone)
 - [x] [MTS Enhanced](https://github.com/Metis-Team/mts_enhanced) map on the hull, as the optional subaddon `addons/compat_mts/`
-  - [x] Left side door (`addons/compat_mts/`, values measured in game)
-  - [x] Front glacis, as a second spot
-  - MTS's map addon (`mts_map`, needs ACE) adds an ACE action "Place map" to vehicles registered with its public function `mts_map_fnc_placeMapOnVehicle`: `[class, offset, [vectorDir, vectorUp]] call mts_map_fnc_placeMapOnVehicle`. Players outside the vehicle put their map on it; anyone can then open or pick it up. One map per vehicle at a time, so register one point
-  - Subaddon: `requiredAddons[] = {"t87_type87", "mts_map"}`, `skipWhenMissingDependencies = 1`; call the function in `XEH_postInit.sqf` (it exits by itself without an interface) for `t87_type87_b` and later variants
-  - Point: the front glacis, centred in front of the driver and front observer hatches. The plate is flat and clear of rails and lights over about 0.9 m wide × 0.5 m along the slope, sloping 25° down to the front. In Blender coordinates: centre (0, 2.25, 1.49), up vector (0, 0.42, 0.91), map top towards the hull, `vectorDir` (0, -0.91, 0.42), readable from in front of the vehicle. The 25 mm barrel passes 0.5–0.7 m above it, also at -10° elevation
-  - Fallback: rear deck, left of the engine grilles above the rear observer (Blender (-0.55, -2.0, 1.96), flat), but only about 0.4 m wide, so the map overhangs
-  - Arma recentres the model (no `autocenter = 0` in the Geometry LOD), so the offset differs from the Blender coordinates: place a map object on the glacis in Eden and read the values with `[vehicle, map] call mts_map_fnc_getPlaceMapOnVehicleParams`
+  - [x] Left side door and front glacis (`addons/compat_mts/`, values measured in game; how they were measured is in its README)
 
 ## Open from the first build
 
@@ -61,10 +55,9 @@
 - [ ] Test in game: turret and gun limits, muzzle and coax positions, commander sight, textures (normal maps, shine)
 - [x] Armour: Hit-points LOD, armour materials and component selections in the Fire Geometry, `HitPoints` config
 - [ ] Test in game: armour against 7.62 mm and 12.7 mm (front, side, rear), engine and fuel hits from the rear, wheel and turret damage, crew survival against RPGs
-- [ ] Get-in points at the real doors (left between axles 2 and 3, right between axles 1 and 2); currently Gorgon-like sides and rear
-- [ ] Rear observer: view like the driver's, but facing rearwards; access to the radios (ACRE) done
+- [x] Get-in points at the real doors (left between axles 2 and 3, right between axles 1 and 2)
+- [x] Rear observer: view like the driver's, but facing rearwards; access to the radios (ACRE)
 - [ ] Crew: seat proxies, driver/gunner/commander view LODs, turning out, passenger seats
-- [x] Own editor preview (rendered by `tools/promo/build_promo.py`)
+- [x] Own editor preview (generated with `hemtt photoshoot`)
 - [x] LOD 4 (`4.000 Resolution`) is badly broken up by the reduction (hull and wheels); rebuild it from LOD 2 (`tools/lods/build_lods.py`, which also rebuilds LOD 8 from LOD 4)
-- [ ] Own picture and map icon (currently the Gorgon's)
 - [ ] Once published on the Workshop: its ID in `meta.cpp` and a Workshop badge in the README
