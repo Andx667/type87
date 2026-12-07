@@ -17,6 +17,11 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 * Type 87 - Change the driver and both observers to sit in the hull instead of at the vehicle's centre by Andx
 
+### Fixed
+
+* Type 87 - Fix the missing engine sound: the engine and tyres now sound like the Gorgon's by Andx
+* Type 87 - Fix the antennas on the turret staying behind when the turret turns by Andx
+
 ## [1.0.0] - 2026-12-04
 
 ### Added
