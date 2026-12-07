@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-07
+
 ### Changed
 
 * Type 87 - Change the driver and both observers to sit in the hull instead of at the vehicle's centre by Andx
