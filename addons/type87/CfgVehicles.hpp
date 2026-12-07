@@ -253,6 +253,71 @@ class CfgVehicles {
         turnCoef = 3;
         engineShiftY = 1.1;
 
+        // Engine and tyre sounds copied from the Gorgon (APC_Wheeled_03_base_F): Wheeled_APC_F has none.
+        soundEngineOnInt[] = {"A3\Sounds_F\vehicles2\armor\APC_Wheeled_03\APC_Wheeled_03_Engine_Int_Start.wss", 0.79432821, 1};
+        soundEngineOffInt[] = {"A3\Sounds_F\vehicles2\armor\APC_Wheeled_03\APC_Wheeled_03_Engine_Int_Stop.wss", 0.79432821, 1};
+        soundEngineOnExt[] = {"A3\Sounds_F\vehicles2\armor\APC_Wheeled_03\APC_Wheeled_03_Engine_Ext_Start.wss", 1.7782794, 1, 100};
+        soundEngineOffExt[] = {"A3\Sounds_F\vehicles2\armor\APC_Wheeled_03\APC_Wheeled_03_Engine_Ext_Stop.wss", 1.7782794, 1, 100};
+        class Sounds {
+            soundSetsInt[] = {
+                "APC_Wheeled_03_Engine_RPM0_INT_SoundSet",
+                "APC_Wheeled_03_Engine_RPM1_INT_SoundSet",
+                "APC_Wheeled_03_Engine_RPM2_INT_SoundSet",
+                "APC_Wheeled_03_Engine_RPM3_INT_SoundSet",
+                "APC_Wheeled_03_Engine_RPM4_INT_SoundSet",
+                "APC_Wheeled_03_Interior_Tone_Engine_Off_SoundSet",
+                "APC_Wheeled_03_Interior_Tone_Engine_On_SoundSet",
+                "APC_Wheeled_03_Rattling_INT_SoundSet",
+                "APC_Wheeled_03_Stress_INT_SoundSet",
+                "APC_Wheeled_03_Rain_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Rock_Fast_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Grass_Fast_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Sand_Fast_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Gravel_Fast_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Mud_Fast_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Asphalt_Fast_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Water_Fast_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Rock_Slow_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Grass_Slow_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Sand_Slow_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Gravel_Slow_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Mud_Slow_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Asphalt_Slow_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Water_Slow_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Turn_Hard_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Turn_Soft_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Brake_Hard_INT_SoundSet",
+                "APC_Wheeled_03_Tires_Brake_Soft_INT_SoundSet"
+            };
+            soundSetsExt[] = {
+                "APC_Wheeled_03_Engine_RPM0_EXT_SoundSet",
+                "APC_Wheeled_03_Engine_RPM1_EXT_SoundSet",
+                "APC_Wheeled_03_Engine_RPM2_EXT_SoundSet",
+                "APC_Wheeled_03_Engine_RPM3_EXT_SoundSet",
+                "APC_Wheeled_03_Engine_RPM4_EXT_SoundSet",
+                "APC_Wheeled_03_Stress_EXT_SoundSet",
+                "APC_Wheeled_03_Rain_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Rock_Fast_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Grass_Fast_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Sand_Fast_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Gravel_Fast_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Mud_Fast_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Asphalt_Fast_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Water_Fast_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Rock_Slow_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Grass_Slow_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Sand_Slow_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Gravel_Slow_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Mud_Slow_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Asphalt_Slow_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Water_Slow_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Turn_Hard_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Turn_Soft_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Brake_Hard_EXT_SoundSet",
+                "APC_Wheeled_03_Tires_Brake_Soft_EXT_SoundSet"
+            };
+        };
+
         numberPhysicalWheels = 6;
         wheelCircumference = 3.644;
         wheelDestroyRadiusCoef = 0.6;
