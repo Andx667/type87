@@ -25,9 +25,9 @@ __Type 87 RCV__ (T87) adds the Japan Ground Self-Defense Force's Type 87 reconna
 
 The project is entirely __open-source__ and any contributions are welcome.
 
-Vehicle guide (crew, weapons, both versions, paint schemes, gear, armour, mod support): [docs/type87.md](./docs/type87.md)
-Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3850501656>
-Discord: <https://discord.gg/ag4v6kxYAa>
+Vehicle guide (crew, weapons, both versions, paint schemes, gear, armour, mod support): [docs/type87.md](./docs/type87.md). 
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3850501656>. 
+Discord: <https://discord.gg/ag4v6kxYAa>. 
 
 ## Features
 
