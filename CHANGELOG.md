@@ -17,6 +17,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 * Type 87 - Fix the gunner's helmet showing through the turret roof when turned in by Andx
 * Type 87 - Fix most of the vehicle always looking shadowed, even in full sun by Andx
+* Type 87 - Fix the driver's hatch and rear deck parts turning with the turret by Andx
+* Type 87 - Fix seeing the hull through the gaps around the gun mount by Andx
 
 ## [1.0.1] - 2026-12-07
 
