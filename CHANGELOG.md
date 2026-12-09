@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-09
+
 ### Fixed
 
 * Type 87 - Fix the gunner's helmet showing through the turret roof when turned in by Andx
