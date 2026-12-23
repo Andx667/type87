@@ -40,11 +40,13 @@ Crew seats, sights, paint scheme names, scripting and what isn't done yet: [Vehi
 
 **Known issue:** the model and textures are high detail, so there is a noticeable stutter the first time a Type 87 spawns or comes into view while the game loads them. It goes away after that.
 
-*The preview and gallery images are renders of the mod's model, not in-game footage.*
+*The preview image and some of the gallery images are renders of the mod's model, not in-game footage.*
 
 # Credits
 
 Model: [Type 87 ARV](https://sketchfab.com/3d-models/c99364afb13d4e3d8f4fb83c66dd8c12) by Mikhail_Zelenov, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+In-game images: [TTT] LittleBassman
 
 # Source & Issues
 
