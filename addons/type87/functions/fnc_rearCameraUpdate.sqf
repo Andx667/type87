@@ -46,7 +46,7 @@ GVAR(rearCameraPFH) = [{
             [_vehicle, true, true] call FUNC(rearCamera);
         };
     } else {
-        if (GVAR(rearCameraAuto) && {_speed > 1}) then {
+        if (GVAR(rearCameraAuto) && _speed > 1) then {
             [_vehicle, false, true] call FUNC(rearCamera);
         };
     };
